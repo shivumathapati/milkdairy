@@ -1,0 +1,54 @@
+
+/* SIDEBAR */
+.sidebar{
+  width:200px;
+  background:#0d47a1; /* solid blue */
+  color:white;
+  height:100vh;
+  position:fixed;
+  left:0;
+  top:0;
+  padding-top:65px; /* push content below header */
+  transition:0.3s;
+  overflow:hidden;
+  box-shadow:2px 0 10px rgba(0,0,0,0.15);
+  display:flex;
+  flex-direction:column;
+}
+
+.sidebar.closed{
+  width:60px;
+}
+
+.sidebar .sidebar-header{
+  text-align:center;
+  padding:20px 10px;
+  font-size:18px;
+  font-weight:bold;
+  border-bottom:1px solid rgba(255,255,255,0.2);
+}
+
+.sidebar a{
+  display:flex;
+  align-items:center;
+  padding:15px 20px;
+  color:white;
+  text-decoration:none;
+  font-size:15px;
+  border-bottom:1px solid rgba(255,255,255,0.15);
+  transition:0.3s;
+  white-space:nowrap;
+}
+
+.sidebar a:hover{
+  background:rgba(255,255,255,0.15);
+}
+
+.sidebar i{
+  width:30px;
+  text-align:center;
+}
+
+.sidebar.closed span{
+  display:none;
+}

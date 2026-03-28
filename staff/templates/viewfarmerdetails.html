@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dairy Management System | Area Details</title>
+
+    <style>
+        /* ================= RESET ================= */
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Segoe UI", Arial, sans-serif;
+        }
+
+        /* ================= BODY ================= */
+        body{
+            background:
+                linear-gradient(rgba(240,248,245,0.92), rgba(240,248,245,0.92)),
+                url("{% static 'dairy.jpg' %}");
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+            background-attachment:fixed;
+            min-height:100vh;
+            color:#2c3e50;
+        }
+
+        /* ================= HEADER ================= */
+        header{
+            position:fixed;
+            top:0;
+            width:100%;
+            height:78px;
+            padding:0 50px;
+
+            /* New premium dairy gradient */
+            background:linear-gradient(135deg,
+                #0d47a1,
+                #1565c0,
+                #2e7d32,
+                #66bb6a
+            );
+
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            z-index:1000;
+
+            box-shadow:
+                0 14px 30px rgba(0,0,0,0.4),
+                inset 0 -1px 0 rgba(255,255,255,0.25);
+        }
+
+        /* ================= LOGO ================= */
+        .logo{
+            display:flex;
+            align-items:center;
+            gap:14px;
+            color:#ffffff;
+        }
+
+        .logo img{
+            width:46px;
+            height:46px;
+            border-radius:50%;
+            background:#ffffff;
+            padding:6px;
+            box-shadow:0 6px 14px rgba(0,0,0,.35);
+        }
+
+        .logo span{
+            font-size:23px;
+            font-weight:800;
+            letter-spacing:1px;
+        }
+
+        .logo span small{
+            display:block;
+            font-size:11px;
+            font-weight:500;
+            opacity:0.9;
+            letter-spacing:0.5px;
+        }
+
+        /* ================= CONTAINER ================= */
+        .container{
+            width:85%;
+            margin:125px auto 40px;
+            padding:32px;
+
+            background:rgba(255,255,255,0.88);
+            backdrop-filter:blur(12px);
+            border-radius:16px;
+
+            box-shadow:
+                0 18px 40px rgba(0,0,0,0.2),
+                inset 0 0 0 1px rgba(255,255,255,0.7);
+        }
+
+        /* ================= TITLE ================= */
+        h2{
+            text-align:center;
+            font-size:27px;
+            margin-bottom:28px;
+            color:#1b5e20;
+            position:relative;
+        }
+
+        h2::after{
+            content:"";
+            width:95px;
+            height:4px;
+            background:linear-gradient(to right,#42a5f5,#66bb6a);
+            display:block;
+            margin:12px auto 0;
+            border-radius:3px;
+        }
+
+        /* ================= TABLE ================= */
+        table{
+            width:100%;
+            border-collapse:separate;
+            border-spacing:0;
+            border-radius:14px;
+            overflow:hidden;
+            box-shadow:0 12px 28px rgba(0,0,0,.15);
+        }
+
+        tr:first-child{
+            background:linear-gradient(135deg,#0d47a1,#2e7d32);
+            color:#ffffff;
+            font-weight:600;
+        }
+
+        td{
+            padding:15px 12px;
+            text-align:center;
+            font-size:14.5px;
+        }
+
+        tr:not(:first-child){
+            background:#ffffff;
+            transition:all .3s ease;
+        }
+
+        tr:not(:first-child):hover{
+            background:#e3f2fd;
+            transform:scale(1.01);
+        }
+
+        tr:nth-child(even):not(:first-child){
+            background:#f5fbf7;
+        }
+
+        /* ================= DELETE BUTTON ================= */
+        table a{
+            padding:7px 16px;
+            background:linear-gradient(135deg,#ef5350,#c62828);
+            color:#ffffff;
+            border-radius:22px;
+            font-size:13px;
+            font-weight:600;
+            text-decoration:none;
+            box-shadow:0 4px 12px rgba(0,0,0,.3);
+            transition:all .3s ease;
+        }
+
+        table a:hover{
+            background:linear-gradient(135deg,#b71c1c,#7f0000);
+            transform:translateY(-2px);
+        }
+
+        /* ================= FOOTER ================= */
+        .footer{
+            margin-top:28px;
+            text-align:center;
+            font-size:14px;
+            color:#455a64;
+            font-weight:500;
+        }
+
+        .footer span{
+            color:#1b5e20;
+            font-weight:700;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media(max-width:768px){
+            .container{
+                width:95%;
+                padding:22px;
+            }
+
+            header{
+                padding:0 20px;
+            }
+
+            .logo span{
+                font-size:18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <!-- New logo image -->
+        <img src="{% static 'logo.jpg' %}" alt="Milk Logo">
+        <span>🐄 Dairy Management System
+            <small>Fresh Milk • Smart Collection</small>
+        </span>
+    </div>
+</header>
+
+<div class="container">
+    <h2>Farmer Details</h2>
+
+    <table>
+        <tr>
+            <td>Farmer Id</td>
+            <td>Name</td>
+            <td>Address</td>
+            <td>Village</td>
+            <td>Phone</td>
+            <td>Bank Account</td>
+            <td>Membership Id</td>
+             <td>Delete</td>
+        </tr>
+
+        {% for i in userdict %}
+        <tr>
+            <td>{{ i.farmerid }}</td>
+            <td>{{ i.name }}</td>
+            <td>{{ i.address }}</td>
+            <td>{{ i.village }}</td>
+            <td>{{i.phone}}</td>
+            <td>{{i.backaccount}}</td>
+            <td>{{i.membershipid}}</td>
+            <td>
+                <a href="{% url 'deletefarmerdetails' i.id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="footer">
+        © 2026 <span>Dairy Management System</span> | Quality Milk, Trusted Network
+    </div>
+</div>
+
+</body>
+</html>

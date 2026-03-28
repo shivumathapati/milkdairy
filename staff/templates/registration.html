@@ -1,0 +1,181 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI", Arial, sans-serif;
+}
+
+/* BACKGROUND */
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:
+linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+url("{% static 'farm.jpg' %}") center/cover no-repeat;
+}
+
+/* REGISTER CARD */
+
+.register-box{
+width:400px;
+background:rgba(255,255,255,0.95);
+padding:40px;
+border-radius:20px;
+box-shadow:0 25px 60px rgba(0,0,0,0.4);
+animation:fadeIn 1s ease;
+}
+
+/* TITLE */
+
+.register-box h2{
+text-align:center;
+color:#1565c0;
+margin-bottom:25px;
+}
+
+/* INPUT GROUP */
+
+.input-group{
+margin-bottom:18px;
+}
+
+.input-group label{
+display:block;
+margin-bottom:6px;
+font-size:14px;
+color:#444;
+}
+
+.input-group input,
+.input-group select{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:14px;
+outline:none;
+transition:0.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus{
+border-color:#1565c0;
+box-shadow:0 0 0 2px rgba(21,101,192,0.2);
+}
+
+/* BUTTON */
+
+.register-btn{
+width:100%;
+padding:13px;
+border:none;
+border-radius:10px;
+background:linear-gradient(135deg,#1565c0,#42a5f5);
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.register-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* SUCCESS MESSAGE */
+
+.success{
+text-align:center;
+margin-top:12px;
+color:green;
+}
+
+/* LOGIN LINK */
+
+.login-link{
+margin-top:15px;
+text-align:center;
+}
+
+.login-link a{
+text-decoration:none;
+color:#1565c0;
+font-weight:500;
+}
+
+.login-link a:hover{
+text-decoration:underline;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<form method="post">
+{% csrf_token %}
+
+<div class="register-box">
+
+<h2>Create Account</h2>
+
+<div class="input-group">
+<label>Username</label>
+<input type="text" name="t1" placeholder="Enter username" required>
+</div>
+
+<div class="input-group">
+<label>User Type</label>
+<select name="t2">
+<option value="operator">Operator</option>
+<option value="farmer">Farmer</option>
+</select>
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<input type="password" name="t3" placeholder="Create password" required>
+</div>
+
+<button class="register-btn">Register</button>
+
+{% if msg %}
+<p class="success">{{msg}}</p>
+{% endif %}
+
+<div class="login-link">
+<a href="{% url 'logcheck' %}">⬅ Back to Login</a>
+</div>
+
+</div>
+
+</form>
+
+</body>
+</html>

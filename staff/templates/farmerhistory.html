@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Farmer Milk History</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(120deg,#43cea2,#185a9d);
+margin:0;
+padding:0;
+}
+
+.container{
+width:900px;
+margin:auto;
+margin-top:60px;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+input{
+padding:10px;
+width:250px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+padding:10px 20px;
+background:#185a9d;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0f3f73;
+}
+
+table{
+width:100%;
+margin-top:30px;
+border-collapse:collapse;
+}
+
+table,th,td{
+border:1px solid #ddd;
+}
+
+th{
+background:#185a9d;
+color:white;
+padding:10px;
+}
+
+td{
+padding:10px;
+text-align:center;
+}
+
+/* Bottom Links */
+
+.links{
+margin-top:30px;
+text-align:center;
+}
+
+.links a{
+display:inline-block;
+margin:8px;
+padding:10px 20px;
+background:#185a9d;
+color:white;
+text-decoration:none;
+border-radius:6px;
+transition:0.3s;
+font-size:14px;
+}
+
+.links a:hover{
+background:#0f3f73;
+transform:translateY(-2px);
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Farmer Milk History</h2>
+
+<form method="GET">
+
+<input type="text" name="farmer_id" placeholder="Enter Farmer ID" required>
+<button type="submit">Search</button>
+
+</form>
+
+<table>
+
+<tr>
+<th>Farmer Id</th>
+<th>Name</th>
+<th>Date</th>
+<th>Session</th>
+<th>Milk Qty</th>
+<th>Fat</th>
+<th>Rate</th>
+<th>Total</th>
+</tr>
+
+{% for milk in records %}
+
+<tr>
+<td>{{ milk.farmerid }}</td>
+<td>{{ milk.name }}</td>
+<td>{{ milk.date }}</td>
+<td>{{ milk.session }}</td>
+<td>{{ milk.milkqty }}</td>
+<td>{{ milk.fat }}</td>
+<td>{{ milk.rate }}</td>
+<td>{{ milk.total }}</td>
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="8">No milk records found for this Farmer ID</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<div class="links">
+
+<a href="/milk-entry/">➕ Add New Milk Record</a>
+
+<a href="{% url 'operator' %}">🏠 Back to Dashboard</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

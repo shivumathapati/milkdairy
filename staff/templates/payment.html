@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Generate Payment Report</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",Arial;
+}
+
+/* BODY */
+body{
+background:#eef2f7;
+min-height:100vh;
+display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:220px;
+background:#0d47a1;
+color:white;
+height:100vh;
+position:fixed;
+left:0;
+top:0;
+padding-top:70px; /* 🔥 pushes content down */
+}
+
+.sidebar-title{
+text-align:center;
+padding:15px;
+font-size:18px;
+font-weight:bold;
+border-bottom:1px solid rgba(255,255,255,0.2);
+margin-bottom:10px;
+}
+
+.sidebar a{
+display:flex;
+align-items:center;
+padding:15px;
+color:white;
+text-decoration:none;
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar a:hover{
+background:rgba(255,255,255,0.2);
+}
+
+.sidebar i{
+width:30px;
+}
+
+/* MAIN */
+.main{
+margin-left:220px;
+width:100%;
+display:flex;
+flex-direction:column;
+min-height:100vh;
+}
+
+/* HEADER */
+.header{
+background:#0d47a1;
+color:white;
+height:70px;
+display:flex;
+align-items:center;
+justify-content:flex-end;
+padding:0 30px;
+font-size:18px;
+}
+
+/* CONTENT */
+.content{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:30px;
+}
+
+/* CARD */
+.box{
+background:white;
+padding:50px;
+border-radius:18px;
+width:100%;
+max-width:800px;
+box-shadow:0 12px 35px rgba(0,0,0,0.25);
+text-align:center;
+}
+
+.box h2{
+margin-bottom:30px;
+color:#1565c0;
+font-size:26px;
+}
+
+/* FORM ROW */
+.form-row{
+display:flex;
+gap:25px;
+margin-bottom:25px;
+}
+
+/* INPUT GROUP */
+.input-group{
+flex:1;
+text-align:left;
+}
+
+label{
+font-weight:600;
+display:block;
+margin-bottom:8px;
+color:#444;
+font-size:15px;
+}
+
+input{
+width:100%;
+padding:14px;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:15px;
+}
+
+input:focus{
+border-color:#1565c0;
+outline:none;
+box-shadow:0 0 6px rgba(21,101,192,0.4);
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:15px;
+border:none;
+background:#1565c0;
+color:white;
+font-size:18px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#0d47a1;
+}
+
+/* FOOTER */
+.footer{
+background:#0d47a1;
+color:white;
+text-align:center;
+padding:18px;
+font-size:14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px){
+
+.form-row{
+flex-direction:column;
+}
+
+.sidebar{
+position:relative;
+width:100%;
+height:auto;
+padding-top:20px;
+}
+
+.main{
+margin-left:0;
+}
+
+.box{
+padding:25px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+  <!-- 🔽 Title moved down -->
+  <div class="sidebar-title">Dairy Manager</div>
+
+  <a href="{% url 'insertfarmer' %}"><i class="fa fa-user-plus"></i><span> Generate Farmer ID</span></a>
+  <a href="#"><i class="fa fa-users"></i><span> Staff Details</span></a>
+  <a href="{% url 'showwmilk' %}"><i class="fa fa-flask"></i><span> Milk Collection</span></a>
+  <a href="#"><i class="fa fa-file"></i><span> Reports</span></a>
+  <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i><span> Logout</span></a>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- HEADER -->
+<div class="header">
+<h3>Payment Generator</h3>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<div class="box">
+
+<h2>Generate Farmer Payment</h2>
+
+<form method="GET" action="{% url 'generate_payment_excel' %}">
+
+<div class="form-row">
+
+<div class="input-group">
+<label>From Date</label>
+<input type="date" name="start" required>
+</div>
+
+<div class="input-group">
+<label>To Date</label>
+<input type="date" name="end" required>
+</div>
+
+</div>
+
+<button type="submit">Download Excel</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+© 2026 Dairy Management System | Payment Report
+</div>
+
+</div>
+
+</body>
+</html>

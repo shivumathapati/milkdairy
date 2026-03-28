@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Farmer Registration | Dairy Management</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background:#f4f6f9;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:200px;
+  background:#0d47a1;
+  color:white;
+  height:100vh;
+  position:fixed;
+  left:0;
+  top:0;
+  padding-top:65px;
+  transition:0.3s;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  box-shadow:2px 0 10px rgba(0,0,0,0.15);
+}
+
+.sidebar.closed{
+  width:60px;
+}
+
+.sidebar .sidebar-header{
+  text-align:center;
+  padding:20px 10px;
+  font-size:18px;
+  font-weight:bold;
+  border-bottom:1px solid rgba(255,255,255,0.2);
+}
+
+.sidebar a{
+  display:flex;
+  align-items:center;
+  padding:15px 20px;
+  color:white;
+  text-decoration:none;
+  font-size:15px;
+  border-bottom:1px solid rgba(255,255,255,0.15);
+  transition:0.3s;
+}
+
+.sidebar a:hover{
+  background:rgba(255,255,255,0.15);
+}
+
+.sidebar i{
+  width:30px;
+  text-align:center;
+}
+
+.sidebar.closed span{
+  display:none;
+}
+
+/* MAIN */
+.main{
+  margin-left:200px;
+  width:100%;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  transition:0.3s;
+}
+
+.main.full{
+  margin-left:60px;
+}
+
+/* HEADER */
+.header{
+  width:100%;
+  height:65px;
+  background:#0d47a1;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end; /* CHANGED TO RIGHT */
+  padding:0 25px;
+  color:#fff;
+  box-shadow:0 6px 18px rgba(0,0,0,0.3);
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:100;
+}
+
+.header h3{
+  font-weight:500;
+}
+
+/* FOOTER */
+.footer{
+  background:#0d47a1;
+  color:white;
+  text-align:center;
+  padding:12px;
+  font-size:14px;
+  width:100%;
+  position:fixed;
+  bottom:0;
+  left:0;
+  z-index:100;
+}
+
+/* MAIN CONTENT */
+.main-content{
+  margin-top:65px;
+  margin-bottom:45px;
+  padding:20px;
+  flex:1;
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-start;
+}
+
+/* FORM */
+.form-container{
+    width:calc(100% - 220px);
+    background:white;
+    padding:40px 35px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    border:1px solid #d1d5db;
+    margin-left:20px;
+}
+
+.form-container h2{
+    text-align:left;
+    margin-bottom:30px;
+    color:#1e293b;
+    font-weight:600;
+    font-size:24px;
+    letter-spacing:0.5px;
+}
+
+.form-container label{
+    font-weight:600;
+    display:block;
+    margin-top:15px;
+    margin-bottom:8px;
+    color:#334155;
+    font-size:14px;
+}
+
+.form-container input{
+    width:100%;
+    padding:12px 15px;
+    border-radius:6px;
+    border:1px solid #cbd5e1;
+    font-size:15px;
+    transition:0.2s;
+}
+
+.form-container input:focus{
+    outline:none;
+    border-color:#3b82f6;
+    box-shadow:0 0 5px rgba(59,130,246,0.3);
+}
+
+.form-container button{
+    width:100%;
+    padding:14px;
+    margin-top:25px;
+    border:none;
+    border-radius:6px;
+    background:#3b82f6;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.form-container button:hover{
+    background:#2563eb;
+}
+
+.form-container .form-footer{
+    text-align:left;
+    margin-top:20px;
+    font-size:13px;
+    color:#64748b;
+}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .form-container{
+      width:calc(100% - 40px);
+      margin-left:20px;
+  }
+}
+
+@media(max-width:768px){
+  .main{
+    margin-left:0;
+  }
+  .sidebar{
+    position:relative;
+    width:100%;
+    height:auto;
+  }
+  .sidebar.closed{
+    width:100%;
+  }
+  .form-container{
+      width:90%;
+      margin-left:auto;
+      margin-right:auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">Dairy Manager</div>
+  <a href="insertstaf"><i class="fa fa-users"></i> <span>Staff Details</span></a>
+  <a href="showwmilk"><i class="fa fa-flask"></i> <span>Milk Collection</span></a>
+  <a href="reports"><i class="fa fa-file"></i> <span>Reports</span></a>
+  <a href="payment_page"><i class="fa fa-money-bill"></i> <span>Payments</span></a>
+  <a href="logcheck"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
+</div>
+
+<div class="main" id="main">
+
+  <div class="header">
+    <h3>Farmer Registration</h3>
+  </div>
+
+  <div class="main-content">
+    <div class="form-container">
+        <h2>Farmer Registration</h2>
+        <form method="post">
+            {% csrf_token %}
+            <label>Farmer ID</label>
+            <input type="text" placeholder="Enter Farmer ID" required name="t1">
+            <label>Farmer Name</label>
+            <input type="text" placeholder="Enter Farmer Name" required name="t2">
+            <label>Village</label>
+            <input type="text" placeholder="Enter Village Name" required name="t3">
+            <button type="submit">Save Farmer</button>
+        </form>
+        <div class="form-footer">Dairy Management System</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  © 2026 Dairy Management System | Farmer Registration
+</div>
+
+<script>
+function toggleSidebar(){
+  let sidebar=document.getElementById("sidebar");
+  let main=document.getElementById("main");
+  sidebar.classList.toggle("closed");
+  main.classList.toggle("full");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dairy Milk Entry</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial;}
+body{background:#eef2f7;min-height:100vh;display:flex;}
+
+.sidebar{
+    width:180px;
+    background:#0d47a1;
+    color:white;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    padding-top:65px;
+}
+
+.sidebar a{
+    display:flex;
+    align-items:center;
+    padding:14px 18px;
+    color:white;
+    text-decoration:none;
+}
+
+.sidebar a:hover{background:rgba(255,255,255,0.1);}
+.sidebar i{width:30px;text-align:center;}
+
+.sidebar-title{
+    font-size:18px;
+    font-weight:bold;
+    padding:15px;
+    text-align:center;
+}
+
+.main{
+    margin-left:180px;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+}
+
+.header{
+    background:#0d47a1;
+    color:white;
+    height:65px;
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    padding:0 25px;
+}
+
+.content{
+    padding:30px;
+    flex:1;
+    display:flex;
+    justify-content:center;
+}
+
+.form-box{
+    background:white;
+    width:100%;
+    max-width:900px;
+    padding:35px;
+    border-radius:10px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+input,select{
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+button{
+    grid-column:1/-1;
+    background:#1565c0;
+    color:white;
+    border:none;
+    padding:14px;
+    cursor:pointer;
+}
+
+.footer{
+    background:#0d47a1;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-title">Dairy Operator</div>
+    <a href="showwmilk"><i class="fa fa-flask"></i> Milk Tests</a>
+    <a href="#"><i class="fa fa-file"></i> Reports</a>
+    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> Logout</a>
+</div>
+
+<div class="main">
+
+<div class="header">
+    <h3>Milk Collection Form</h3>
+</div>
+
+<div class="content">
+<div class="form-box">
+
+<h2>Milk Entry</h2>
+
+<form method="POST" id="milkForm">
+{% csrf_token %}
+
+<!-- 🔥 Hidden field for edit mode -->
+<input type="hidden" id="isEdit" value="false">
+
+<div class="form-grid">
+
+<input type="date" name="t3" id="dateField">
+<input type="text" placeholder="Farmer ID" name="t1" id="farmerId">
+<input type="text" placeholder="Farmer Name" name="t2" id="farmerName" readonly>
+
+<select name="t4" id="session">
+<option>Morning</option>
+<option>Evening</option>
+</select>
+
+<input type="number" placeholder="Milk Qty" name="t5" id="qty">
+<input type="number" placeholder="Fat %" name="t6" id="fat">
+<input type="number" placeholder="SNF" name="t7" id="snf">
+
+<input type="number" placeholder="Rate" name="t8" id="rate" readonly>
+<input type="number" placeholder="Amount" name="t9" id="amount" readonly>
+
+<button type="submit">Save Milk Entry</button>
+
+</div>
+</form>
+
+</div>
+</div>
+
+<div class="footer">© 2026 Dairy Management System</div>
+
+</div>
+
+<script>
+
+// Auto date
+document.getElementById("dateField").value =
+    new Date().toISOString().split("T")[0];
+
+// Elements
+const farmerId = document.getElementById("farmerId");
+const farmerName = document.getElementById("farmerName");
+const session = document.getElementById("session");
+const qty = document.getElementById("qty");
+const fat = document.getElementById("fat");
+const snf = document.getElementById("snf");
+const rate = document.getElementById("rate");
+const amount = document.getElementById("amount");
+
+// Auto calculation
+function calculate(){
+    let q=parseFloat(qty.value)||0;
+    let f=parseFloat(fat.value)||0;
+    let s=parseFloat(snf.value)||0;
+
+    let r=(f*7)+(s*3);
+    rate.value=r.toFixed(2);
+    amount.value=(q*r).toFixed(2);
+}
+qty.oninput = fat.oninput = snf.oninput = calculate;
+
+// Fetch farmer name
+farmerId.addEventListener("input", function(){
+    let id = this.value.trim();
+
+    if(id === ""){
+        farmerName.value = "";
+        return;
+    }
+
+    fetch(`/get-farmer/?farmer_id=${id}`)
+    .then(res => res.json())
+    .then(data => {
+        farmerName.value = data.name || "Not Found";
+    });
+});
+
+
+// 🔹 Form Submit: Save / Update + Print Receipt
+document.getElementById("milkForm").addEventListener("submit", function(e){
+    e.preventDefault(); // prevent default form submission
+
+    let formData = new FormData(this);
+    let isEdit = document.getElementById("isEdit").value;
+
+    // Decide URL (update or insert)
+    let url = (isEdit === "true") ? "/update-milk/" : "/insertmilktest/";
+
+    fetch(url, {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value
+        },
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.status === "success"){
+
+            alert(isEdit === "true" ? "Updated Successfully ✅" : "Saved Successfully ✅");
+
+            // 🔹 Generate receipt
+            let receipt = `
+                <h2 style="text-align:center;">Milk Receipt</h2>
+                <table style="width:100%;border-collapse:collapse;">
+                    <tr><td><strong>Date:</strong></td><td>${document.getElementById("dateField").value}</td></tr>
+                    <tr><td><strong>Farmer ID:</strong></td><td>${document.getElementById("farmerId").value}</td></tr>
+                    <tr><td><strong>Farmer Name:</strong></td><td>${document.getElementById("farmerName").value}</td></tr>
+                    <tr><td><strong>Session:</strong></td><td>${document.getElementById("session").value}</td></tr>
+                    <tr><td><strong>Milk Qty:</strong></td><td>${document.getElementById("qty").value} L</td></tr>
+                    <tr><td><strong>Fat %:</strong></td><td>${document.getElementById("fat").value}</td></tr>
+                    <tr><td><strong>SNF:</strong></td><td>${document.getElementById("snf").value}</td></tr>
+                    <tr><td><strong>Rate:</strong></td><td>₹${document.getElementById("rate").value}</td></tr>
+                    <tr><td><strong>Amount:</strong></td><td>₹${document.getElementById("amount").value}</td></tr>
+                </table>
+                <p style="text-align:center;">Thank you for your milk!</p>
+            `;
+
+            // 🔹 Open print window
+            let win = window.open("", "Print", "width=600,height=600");
+            win.document.write(`<html><head><title>Milk Receipt</title></head><body>${receipt}</body></html>`);
+            win.document.close();
+            win.print();
+
+            // Reload form after printing
+            location.reload();
+
+        } else {
+            alert("Error: " + data.message);
+        }
+    });
+});
+
+</script>
+
+</body>
+</html>

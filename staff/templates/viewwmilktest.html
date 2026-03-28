@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dairy Management System | Farmer Details</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",Arial;
+}
+
+/* BODY */
+body{
+background:#eef2f7;
+min-height:100vh;
+display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:200px;
+background:#0d47a1;
+color:white;
+height:100vh;
+position:fixed;
+left:0;
+top:0;
+padding-top:65px;
+transition:0.3s;
+box-shadow:2px 0 10px rgba(0,0,0,0.15);
+}
+
+.sidebar.closed{
+width:60px;
+}
+
+.sidebar-title{
+text-align:center;
+padding:15px;
+font-weight:bold;
+border-bottom:1px solid rgba(255,255,255,0.2);
+}
+
+.sidebar a{
+display:flex;
+align-items:center;
+padding:15px;
+color:white;
+text-decoration:none;
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar a:hover{
+background:rgba(255,255,255,0.15);
+}
+
+.sidebar i{
+width:30px;
+}
+
+.sidebar.closed span{
+display:none;
+}
+
+/* MAIN */
+.main{
+margin-left:200px;
+width:100%;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+transition:0.3s;
+}
+
+.main.full{
+margin-left:60px;
+}
+
+/* HEADER */
+.header{
+background:#0d47a1;
+color:white;
+height:65px;
+display:flex;
+align-items:center;
+justify-content:flex-end;
+padding:0 25px;
+box-shadow:0 3px 10px rgba(0,0,0,0.2);
+}
+
+.header h3{
+font-weight:500;
+margin-right:10px;
+}
+
+/* CONTENT */
+.content{
+padding:30px;
+flex:1;
+display:flex;
+justify-content:center;
+}
+
+/* TABLE CONTAINER */
+.table-box{
+background:white;
+width:100%;
+max-width:1100px;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* TITLE */
+.table-box h2{
+margin-bottom:20px;
+color:#1565c0;
+text-align:center;
+}
+
+/* TABLE */
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+table th{
+background:#1565c0;
+color:white;
+padding:12px;
+}
+
+table td{
+padding:10px;
+border-bottom:1px solid #ddd;
+text-align:center;
+}
+
+table tr:hover{
+background:#f2f7ff;
+}
+
+/* DELETE BUTTON */
+.delete-btn{
+padding:6px 14px;
+background:#e53935;
+color:white;
+border-radius:5px;
+text-decoration:none;
+font-size:13px;
+}
+
+.delete-btn:hover{
+background:#b71c1c;
+}
+
+/* FOOTER */
+.footer{
+background:#0d47a1;
+color:white;
+text-align:center;
+padding:15px;
+font-size:14px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.main{
+margin-left:0;
+}
+.sidebar{
+width:100%;
+height:auto;
+position:relative;
+padding-top:78px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-title">Dairy Manager</div>
+
+  <a href="insertfarmer"><i class="fa fa-user-plus"></i><span> Generate Farmer ID</span></a>
+  <a href="#"><i class="fa fa-users"></i><span> Staff Details</span></a>
+  <a href="#"><i class="fa fa-file"></i><span> Reports</span></a>
+  <a href="payment_page"><i class="fa fa-money-bill"></i><span> Payments</span></a>
+  <a href="logcheck"><i class="fa fa-right-from-bracket"></i><span> Logout</span></a>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="main">
+
+<!-- HEADER -->
+<div class="header">
+<h3>Total Milk Collections</h3>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<div class="table-box">
+<h2>Milk Collection Details</h2>
+
+<table>
+<tr>
+<th>Farmer ID</th>
+<th>Name</th>
+<th>Date</th>
+<th>Session</th>
+<th>Milk Qty</th>
+<th>Fat</th>
+<th>SNF</th>
+<th>Rate</th>
+<th>Total</th>
+<th>Delete</th>
+</tr>
+
+{% for i in userdict %}
+<tr>
+<td>{{ i.farmerid }}</td>
+<td>{{ i.name }}</td>
+<td>{{ i.date }}</td>
+<td>{{ i.session }}</td>
+<td>{{ i.milkqty }}</td>
+<td>{{ i.fat }}</td>
+<td>{{ i.snf }}</td>
+<td>{{ i.rate }}</td>
+<td>{{ i.total }}</td>
+<td>
+<a class="delete-btn" href="{% url 'deletemilktest' i.id %}">Delete</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+© 2026 Dairy Management System | Smart Milk Collection
+</div>
+
+</div>
+
+</body>
+</html>

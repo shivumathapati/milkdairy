@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milk Report | Dairy Management</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg,#d4fc79,#96e6a1);
+  min-height:100vh;
+}
+
+/* HEADER */
+header{
+  background: linear-gradient(90deg,#0f9b0f,#38ef7d);
+  color:#fff;
+  padding:25px;
+  text-align:center;
+  font-size:28px;
+  font-weight:bold;
+  letter-spacing:1px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* CONTAINER */
+.container{
+  width:95%;
+  margin:30px auto;
+  background: rgba(255,255,255,0.95);
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* FILTERS */
+.filters{
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+.filters input,
+.filters select{
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  width:200px;
+}
+
+.btn{
+  padding:12px 25px;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  background: linear-gradient(45deg,#11998e,#38ef7d);
+  color:#fff;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* TABLE */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:20px;
+  overflow:hidden;
+  border-radius:10px;
+}
+
+table th{
+  background: linear-gradient(90deg,#11998e,#38ef7d);
+  color:#fff;
+  padding:15px;
+}
+
+table td{
+  padding:14px;
+  text-align:center;
+  border-bottom:1px solid #ddd;
+}
+
+table tr:nth-child(even){
+  background:#f9f9f9;
+}
+
+table tr:hover{
+  background:#e0f7fa;
+}
+
+/* TOTAL BOX */
+.total-box{
+  margin-top:25px;
+  display:flex;
+  justify-content:flex-end;
+  gap:30px;
+  flex-wrap:wrap;
+}
+
+.total{
+  background: linear-gradient(45deg,#56ab2f,#a8e063);
+  color:#fff;
+  padding:20px 30px;
+  border-radius:12px;
+  font-size:18px;
+  font-weight:bold;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* PRINT */
+.print-btn{
+  margin-top:20px;
+  float:right;
+  background: linear-gradient(45deg,#ff8008,#ffc837);
+}
+
+@media print{
+  .filters,.print-btn{
+    display:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+🥛 Milk Collection Report Dashboard
+</header>
+
+<div class="container">
+
+  <!-- FILTER -->
+  <div class="filters">
+    <input type="date">
+    <input type="date">
+
+    <select>
+      <option>Select Supplier</option>
+      <option>Ramesh</option>
+      <option>Suresh</option>
+      <option>Mahesh</option>
+    </select>
+
+    <button class="btn">Generate Report</button>
+  </div>
+
+  <!-- TABLE -->
+  <table>
+    <tr>
+      <th>Date</th>
+      <th>Supplier</th>
+      <th>Milk Type</th>
+      <th>Liters</th>
+      <th>Fat %</th>
+      <th>Rate</th>
+      <th>Total</th>
+    </tr>
+
+    <tr>
+      <td>10-02-2026</td>
+      <td>Ramesh</td>
+      <td>Cow</td>
+      <td>50</td>
+      <td>4.5</td>
+      <td>₹40</td>
+      <td>₹2000</td>
+    </tr>
+
+    <tr>
+      <td>10-02-2026</td>
+      <td>Suresh</td>
+      <td>Buffalo</td>
+      <td>70</td>
+      <td>6.0</td>
+      <td>₹55</td>
+      <td>₹3850</td>
+    </tr>
+
+    <tr>
+      <td>11-02-2026</td>
+      <td>Mahesh</td>
+      <td>Cow</td>
+      <td>40</td>
+      <td>4.2</td>
+      <td>₹40</td>
+      <td>₹1600</td>
+    </tr>
+  </table>
+
+  <!-- TOTAL -->
+  <div class="total-box">
+    <div class="total">Total Liters: 160 L</div>
+    <div class="total">Total Amount: ₹7450</div>
+  </div>
+
+  <button class="btn print-btn" onclick="window.print()">Print Report</button>
+
+</div>
+
+</body>
+</html>

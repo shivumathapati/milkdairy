@@ -1,0 +1,247 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dairy Farmer Dashboard</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI", Arial, sans-serif;
+}
+.logout{
+background:#ff5252;
+padding:8px 16px;
+border-radius:6px;
+text-decoration:none;
+color:#fff;
+font-size:14px;
+transition:.3s;
+}
+
+.logout:hover{
+background:#c62828;
+}
+body{
+background:linear-gradient(120deg,#e8f5e9,#f1f8e9,#e3f2fd);
+min-height:100vh;
+}
+
+/* HEADER */
+
+.header{
+width:100%;
+height:65px;
+background:linear-gradient(90deg,#0d47a1,#1565c0,#2e7d32,#66bb6a);
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 30px;
+color:#fff;
+box-shadow:0 6px 18px rgba(0,0,0,0.3);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo img{
+width:38px;
+background:#fff;
+border-radius:50%;
+padding:4px;
+}
+
+.logo h1{
+font-size:20px;
+}
+
+/* LOGOUT BUTTON */
+
+.logout{
+background:#ff5252;
+padding:8px 16px;
+border-radius:6px;
+text-decoration:none;
+color:#fff;
+font-size:14px;
+transition:.3s;
+}
+
+.logout:hover{
+background:#c62828;
+}
+
+/* MAIN */
+
+.main{
+padding:35px;
+}
+
+.title{
+text-align:center;
+margin-bottom:30px;
+}
+
+.title h2{
+font-size:26px;
+color:#1b5e20;
+}
+
+.title p{
+font-size:14px;
+color:#666;
+}
+
+/* CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+max-width:900px;
+margin:auto;
+}
+
+.card{
+padding:20px 15px;
+border-radius:14px;
+color:#fff;
+text-align:center;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+/* CARD COLORS */
+
+.card1{background:linear-gradient(135deg,#42a5f5,#1e88e5);}
+.card2{background:linear-gradient(135deg,#66bb6a,#2e7d32);}
+.card3{background:linear-gradient(135deg,#ffa726,#fb8c00);}
+.card4{background:linear-gradient(135deg,#ab47bc,#8e24aa);}
+.card5{background:linear-gradient(135deg,#ef5350,#c62828);}
+
+/* ICON */
+
+.icon{
+width:50px;
+height:50px;
+margin:auto;
+margin-bottom:10px;
+background:#fff;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.icon img{
+width:28px;
+}
+
+/* TEXT */
+
+.card h3{
+font-size:16px;
+margin-bottom:4px;
+}
+
+.card p{
+font-size:12px;
+opacity:0.9;
+}
+
+/* FOOTER */
+
+.footer{
+margin-top:50px;
+background:linear-gradient(90deg,#0d47a1,#1565c0,#2e7d32,#66bb6a);
+color:#fff;
+padding:12px;
+text-align:center;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+<div class="logo">
+<img src="{% static 'milk.jpg' %}">
+<h1>Dairy Management</h1>
+</div>
+
+<a href="{% url 'logcheck' %}" class="logout">Logout</a>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="title">
+<h2>Farmer Dashboard</h2>
+<p>Milk records and payment details</p>
+</div>
+
+<!-- CARDS -->
+
+<div class="cards">
+
+<div class="card card1" onclick="location.href='showmilktest'">
+<div class="icon"><img src="{% static 'milk.png' %}"></div>
+<h3>Milk Collection</h3>
+<p>View milk history</p>
+</div>
+
+<div class="card card2" onclick="location.href='showmilktest'">
+<div class="icon"><img src="{% static 'milktest.jpg' %}"></div>
+<h3>Milk Test</h3>
+<p>Fat & quality</p>
+</div>
+
+<div class="card card3" onclick="location.href='payments'">
+<div class="icon"><img src="{% static 'payment.png' %}"></div>
+<h3>Payments</h3>
+<p>View earnings</p>
+</div>
+
+<div class="card card4" onclick="location.href='ratechart'">
+<div class="icon"><img src="{% static 'rate.png' %}"></div>
+<h3>Rate Chart</h3>
+<p>Milk price</p>
+</div>
+
+<div class="card card5" onclick="location.href='profile'">
+<div class="icon"><img src="{% static 'profile.png' %}"></div>
+<h3>Profile</h3>
+<p>Your details</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+© 2026 Dairy Management System | Farmer Dashboard
+</div>
+
+</body>
+</html>
