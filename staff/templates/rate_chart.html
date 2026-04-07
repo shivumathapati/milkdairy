@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Manager | Rate Settings</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial;}
+body{background:#eef2f7;min-height:100vh;display:flex;}
+
+.sidebar{width:200px;background:#0d47a1;color:white;height:100vh;position:fixed;left:0;top:0;padding-top:65px;}
+.sidebar a{display:flex;align-items:center;padding:14px 18px;color:white;text-decoration:none;}
+.sidebar a:hover{background:rgba(255,255,255,0.1);}
+.sidebar i{width:30px;text-align:center;}
+.sidebar-title{font-size:18px;font-weight:bold;padding:15px;text-align:center;}
+
+.main{margin-left:200px;width:100%;display:flex;flex-direction:column;}
+.header{background:#0d47a1;color:white;height:65px;display:flex;align-items:center;justify-content:flex-end;padding:0 25px;}
+
+.content{padding:50px;flex:1;display:flex;justify-content:center;}
+.form-box{background:white;width:100%;max-width:500px;padding:35px;border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.1); text-align:center;}
+
+h2 { margin-bottom: 20px; color:#1565c0; }
+label { display: block; text-align: left; margin-bottom: 5px; font-weight: bold; color: #333; }
+input { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; }
+
+button { background:#1565c0; color:white; border:none; padding:14px 30px; font-size: 16px; border-radius: 6px; cursor:pointer; width: 100%; }
+button:hover { background:#0d47a1; }
+
+.footer{background:#0d47a1;color:white;text-align:center;padding:15px;}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    {% if request.session.utype == "manager" %}
+    <div class="sidebar-title">Dairy Manager</div>
+    <a href="/manager_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
+    <a href="/insertfarmer"><i class="fa fa-user-plus"></i><span> Generate Farmer ID</span></a>
+    <a href="/insertmilktest/"><i class="fa fa-plus"></i> <span>Milik Entry</span></a>
+    <a href="/showwmilk"><i class="fa fa-flask"></i> <span>Data Collection</span></a>
+    <a href="/reports/"><i class="fa fa-file"></i> <span>Reports</span></a>
+    <a href="/advance_loan"><i class="fa fa-hand-holding-dollar"></i> <span>Advances</span></a>
+    <a href="/payment_page"><i class="fa fa-money-bill"></i><span> Payments</span></a>
+    <a href="/rate_settings"><i class="fa fa-chart-line"></i><span> Rate Settings</span></a>
+    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
+    {% else %}
+    <div class="sidebar-title">Dairy Operator</div>
+    <a href="/operator_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
+    <a href="/insertmilktest/"><i class="fa fa-plus"></i> <span>Milik Entry</span></a>
+    <a href="/showwmilk"><i class="fa fa-flask"></i> <span>Data Collection</span></a>
+    <a href="/reports/"><i class="fa fa-file"></i> <span>Reports</span></a>
+    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
+    {% endif %}
+</div>
+
+<div class="main">
+    <div class="header"><h3>Rate Chart Configuration</h3></div>
+
+    <div class="content">
+        <div style="display: flex; gap: 20px; width: 100%; max-width: 900px;">
+            <!-- COW RATES -->
+            <div class="form-box">
+                <h2>Cow Milk Rates</h2>
+                <form method="POST" action="{% url 'update_rate_chart' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="milk_type" value="Cow">
+                    
+                    <label>Min FAT %</label>
+                    <input type="number" step="any" name="min_fat" value="{{ cow_rate.min_fat }}" required>
+                    
+                    <label>Max FAT %</label>
+                    <input type="number" step="any" name="max_fat" value="{{ cow_rate.max_fat }}" required>
+                    
+                    <label>Min Rate (₹)</label>
+                    <input type="number" step="any" name="min_rate" value="{{ cow_rate.min_rate }}" required>
+                    
+                    <label>Max Rate (₹)</label>
+                    <input type="number" step="any" name="max_rate" value="{{ cow_rate.max_rate }}" required>
+                    
+                    <button type="submit">Update Cow Rates</button>
+                    
+                    {% if msg %}
+                    <p style="margin-top: 15px; color: green; font-weight: bold;">{{ msg }}</p>
+                    {% endif %}
+                </form>
+            </div>
+
+            <!-- BUFFALO RATES -->
+            <div class="form-box">
+                <h2>Buffalo Milk Rates</h2>
+                <form method="POST" action="{% url 'update_rate_chart' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="milk_type" value="Buffalo">
+                    
+                    <label>Min FAT %</label>
+                    <input type="number" step="any" name="min_fat" value="{{ buffalo_rate.min_fat }}" required>
+                    
+                    <label>Max FAT %</label>
+                    <input type="number" step="any" name="max_fat" value="{{ buffalo_rate.max_fat }}" required>
+                    
+                    <label>Min Rate (₹)</label>
+                    <input type="number" step="any" name="min_rate" value="{{ buffalo_rate.min_rate }}" required>
+                    
+                    <label>Max Rate (₹)</label>
+                    <input type="number" step="any" name="max_rate" value="{{ buffalo_rate.max_rate }}" required>
+                    
+                    <button type="submit" style="background:#2e7d32;">Update Buffalo Rates</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="footer">© 2026 Dairy Management System</div>
+</div>
+
+</body>
+</html>

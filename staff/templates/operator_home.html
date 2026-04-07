@@ -28,7 +28,7 @@ display:flex;
 /* SIDEBAR */
 
 .sidebar{
-width:180px;
+width:200px;
 background:#0d47a1; /* solid blue */
 color:white;
 height:100vh;
@@ -85,7 +85,7 @@ display:none;
 /* MAIN */
 
 .main{
-margin-left:180px;
+margin-left:200px;
 width:100%;
 min-height:100vh;
 display:flex;
@@ -197,25 +197,12 @@ font-size:14px;
 <!-- SIDEBAR -->
 
 <div class="sidebar" id="sidebar">
-
-<div class="sidebar-title">Dairy Operator</div>
-
-<a href="insertmilktest">
-<i class="fa fa-plus"></i> <span>Milk Entry</span>
-</a>
-
-<a href="showmilktest">
-<i class="fa fa-flask"></i> <span>Milk Tests</span>
-</a>
-
-<a href="reports">
-<i class="fa fa-file"></i> <span>Reports</span>
-</a>
-
-<a href="{% url 'logcheck' %}">
-<i class="fa fa-right-from-bracket"></i> <span>Logout</span>
-</a>
-
+    <div class="sidebar-title">Dairy Operator</div>
+    <a href="/operator_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
+    <a href="/insertmilktest/"><i class="fa fa-plus"></i> <span>Milik Entry</span></a>
+    <a href="/showwmilk"><i class="fa fa-flask"></i> <span>Data Collection</span></a>
+    <a href="/reports/"><i class="fa fa-file"></i> <span>Reports</span></a>
+    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
 </div>
 
 <!-- MAIN -->
@@ -228,7 +215,7 @@ font-size:14px;
 
 <i class="fa fa-bars menu-btn" onclick="toggleSidebar()"></i>
 
-<h3><i class="fa fa-cow"></i> Dairy Milk Collector Dashboard</h3>
+<h3><i class="fa fa-cow"></i> Dairy Operator Dashboard</h3>
 
 </div>
 
@@ -280,18 +267,14 @@ font-size:14px;
 </div>
 
 <script>
-
 function toggleSidebar(){
-
 let sidebar=document.getElementById("sidebar");
 let main=document.getElementById("main");
-
 sidebar.classList.toggle("closed");
 main.classList.toggle("full");
-
 }
-
 </script>
+
 
 </body>
 </html>

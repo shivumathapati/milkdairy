@@ -46,10 +46,12 @@ urlpatterns = [
 
 
     path('deletemilktest/<int:pk>', views.deletemilktest, name='deletemilktest'),
+    path('editmilktest/<int:pk>', views.editmilktest, name='editmilktest'),
+    path('update-milk/', views.update_milk, name='update_milk'),
     path('deletepayment/<int:pk>', views.deletepayment, name='deletepayment'),
 
 
-    path('showreport',views.showreport,name='showreport'),
+    path('reports/', views.showreport, name='reports'),
 
     path('insertmilktest/', views.insertmilktest, name='insertmilktest'),
     path('get-farmer/', views.get_farmer, name='get_farmer'),
@@ -65,6 +67,16 @@ urlpatterns = [
     path('operator_dashboard', views.operator_dashboard, name='operator_dashboard'),
 
 
+    path('rate_settings/', views.rate_settings_view, name='rate_settings'),
+    path('update_rate_chart/', views.update_rate_chart, name='update_rate_chart'),
+    path('api/get_rates/', views.get_current_rates, name='get_current_rates'),
+
+    path('advance_loan/', views.advance_loan_view, name='advance_loan'),
+    path('insert_advance/', views.insert_advance, name='insert_advance'),
+    path('manager_dashboard', views.manager_dashboard, name='manager_dashboard'),
+    path('get_report_data/', views.get_report_data),
+    path('edit_advance/<int:pk>/', views.edit_advance, name='edit_advance'),
+    path('delete_advance/<int:pk>/', views.delete_advance, name='delete_advance'),
     ]
 
 

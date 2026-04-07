@@ -200,15 +200,19 @@
   <h1>Dairy Management System</h1>
   <p>Efficiently manage milk production, sales, and inventory</p>
 
-  <button class="login-btn" onclick="window.location.href='{% url "logcheck" %}'">Login</button>
+  {% if request.session.username %}
+    <button class="login-btn" onclick="window.location.href='{% if request.session.utype == 'manager' %}/manager_dashboard{% else %}/operator_dashboard{% endif %}'">Dashboard</button>
+  {% else %}
+    <button class="login-btn" onclick="window.location.href='{% url "logcheck" %}'">Login</button>
+  {% endif %}
 </header>
 
 <div id="mySidebar" class="sidebar">
-  <a href="#">Home</a>
-  <a href="#">Dashboard</a>
+  <a href="/">Home</a>
+  <a href="{% if request.session.utype == 'manager' %}/manager_dashboard{% elif request.session.utype == 'operator' %}/operator_dashboard{% else %}#{% endif %}">Dashboard</a>
   <a href="#">Milk Records</a>
   <a href="#">Sales</a>
-  <a href="{% url 'showreport' %}">Reports</a>
+  <a href="{% url 'reports' %}">Reports</a>
   <a href="#">Contact</a>
   <a href="javascript:void(0)" onclick="closeSidebar()">Close ×</a>
 </div>

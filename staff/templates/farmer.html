@@ -236,6 +236,7 @@ body{
 
 <div class="sidebar" id="sidebar">
   <div class="sidebar-header">Dairy Manager</div>
+  <a href="/manager_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
   <a href="insertstaf"><i class="fa fa-users"></i> <span>Staff Details</span></a>
   <a href="showwmilk"><i class="fa fa-flask"></i> <span>Milk Collection</span></a>
   <a href="reports"><i class="fa fa-file"></i> <span>Reports</span></a>
@@ -260,6 +261,21 @@ body{
             <input type="text" placeholder="Enter Farmer Name" required name="t2">
             <label>Village</label>
             <input type="text" placeholder="Enter Village Name" required name="t3">
+            <label>Gender</label>
+            <select name="t4" style="width:100%; padding:12px 15px; border-radius:6px; border:1px solid #cbd5e1; font-size:15px; margin-bottom:15px;" required>
+                <option value="" disabled selected>Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+            <label>Mobile Number</label>
+            <input type="text" placeholder="Enter Mobile Number" name="t5" maxlength="15" required style="margin-bottom:15px;">
+            <label>Aadhar Number</label>
+            <input type="text" placeholder="Enter Aadhar Number" name="t6" maxlength="20" required style="margin-bottom:15px;">
+            <label>Bank Account Number</label>
+            <input type="text" placeholder="Enter Bank Account" name="t7" maxlength="50" required style="margin-bottom:15px;">
+            <label>Join Date</label>
+            <input type="date" name="t8" id="joinDate" readonly style="margin-bottom:15px; background-color:#f1f5f9;">
             <button type="submit">Save Farmer</button>
         </form>
         <div class="form-footer">Dairy Management System</div>
@@ -279,6 +295,10 @@ function toggleSidebar(){
   sidebar.classList.toggle("closed");
   main.classList.toggle("full");
 }
+
+window.onload = function() {
+  document.getElementById("joinDate").valueAsDate = new Date();
+};
 </script>
 
 </body>

@@ -17,6 +17,11 @@ class Migration(migrations.Migration):
                 ('farmer_id', models.CharField(max_length=20, primary_key=True, serialize=False)),
                 ('name', models.CharField(max_length=100)),
                 ('village', models.CharField(max_length=100)),
+                ('bank_account', models.CharField(blank=True, max_length=50, null=True)),
+                ('aadhar_number', models.CharField(blank=True, max_length=20, null=True)),
+                ('mobile', models.CharField(blank=True, max_length=15, null=True)),
+                ('gender', models.CharField(blank=True, max_length=10, null=True)),
+                ('join_date', models.DateField(auto_now_add=True, null=True)),
             ],
         ),
         migrations.CreateModel(

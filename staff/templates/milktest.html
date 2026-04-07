@@ -12,7 +12,7 @@
 body{background:#eef2f7;min-height:100vh;display:flex;}
 
 .sidebar{
-    width:180px;
+    width:200px;
     background:#0d47a1;
     color:white;
     height:100vh;
@@ -41,7 +41,7 @@ body{background:#eef2f7;min-height:100vh;display:flex;}
 }
 
 .main{
-    margin-left:180px;
+    margin-left:200px;
     width:100%;
     display:flex;
     flex-direction:column;
@@ -105,10 +105,25 @@ button{
 <body>
 
 <div class="sidebar">
+    {% if request.session.utype == "manager" %}
+    <div class="sidebar-title">Dairy Manager</div>
+    <a href="/manager_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
+    <a href="/insertfarmer"><i class="fa fa-user-plus"></i><span> Generate Farmer ID</span></a>
+    <a href="/insertmilktest/"><i class="fa fa-plus"></i> <span>Milik Entry</span></a>
+    <a href="/showwmilk"><i class="fa fa-flask"></i> <span>Data Collection</span></a>
+    <a href="/reports/"><i class="fa fa-file"></i> <span>Reports</span></a>
+    <a href="/advance_loan"><i class="fa fa-hand-holding-dollar"></i> <span>Advances</span></a>
+    <a href="/payment_page"><i class="fa fa-money-bill"></i><span> Payments</span></a>
+    <a href="/rate_settings"><i class="fa fa-chart-line"></i><span> Rate Settings</span></a>
+    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
+    {% else %}
     <div class="sidebar-title">Dairy Operator</div>
-    <a href="showwmilk"><i class="fa fa-flask"></i> Milk Tests</a>
-    <a href="#"><i class="fa fa-file"></i> Reports</a>
-    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> Logout</a>
+    <a href="/operator_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
+    <a href="/insertmilktest/"><i class="fa fa-plus"></i> <span>Milik Entry</span></a>
+    <a href="/showwmilk"><i class="fa fa-flask"></i> <span>Data Collection</span></a>
+    <a href="/reports/"><i class="fa fa-file"></i> <span>Reports</span></a>
+    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
+    {% endif %}
 </div>
 
 <div class="main">
@@ -126,25 +141,58 @@ button{
 {% csrf_token %}
 
 <!-- 🔥 Hidden field for edit mode -->
-<input type="hidden" id="isEdit" value="false">
+<input type="hidden" id="isEdit" value="{{ is_edit|default:'false' }}">
+<input type="hidden" name="record_id" value="{{ record.id|default:'' }}">
 
 <div class="form-grid">
 
-<input type="date" name="t3" id="dateField">
-<input type="text" placeholder="Farmer ID" name="t1" id="farmerId">
-<input type="text" placeholder="Farmer Name" name="t2" id="farmerName" readonly>
+<div>
+    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">Date</label>
+    <input type="date" name="t3" id="dateField" value="{{ record.date|date:'Y-m-d' }}">
+</div>
+<div>
+    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">Farmer ID</label>
+    <input type="text" placeholder="Farmer ID" name="t1" id="farmerId" value="{{ record.farmerid|default:'' }}" required>
+</div>
+<div>
+    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">Farmer Name</label>
+    <input type="text" placeholder="Farmer Name" name="t2" id="farmerName" readonly value="{{ record.name|default:'' }}">
+</div>
+<div>
+    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">Session</label>
+    <select name="t4" id="session">
+        <option {% if record.session == 'Morning' %}selected{% endif %}>Morning</option>
+        <option {% if record.session == 'Evening' %}selected{% endif %}>Evening</option>
+    </select>
+</div>
+<div>
+    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">Milk Type</label>
+    <select name="t10" id="milkType">
+        <option {% if record.milk_type == 'Cow' %}selected{% endif %}>Cow</option>
+        <option {% if record.milk_type == 'Buffalo' %}selected{% endif %}>Buffalo</option>
+    </select>
+</div>
+<div>
+    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">Amount (Liters)</label>
+    <input type="number" placeholder="Milk Qty" name="t5" id="qty" step="any" value="{{ record.milkqty|default:'' }}" required>
+</div>
+<div>
+    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">Fat %</label>
+    <input type="number" placeholder="Fat %" name="t6" id="fat" step="any" value="{{ record.fat|default:'' }}" required>
+</div>
+<div>
+    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">SNF (Optional)</label>
+    <input type="number" placeholder="SNF" name="t7" id="snf" step="any" value="{{ record.snf|default_if_none:'' }}">
+</div>
 
-<select name="t4" id="session">
-<option>Morning</option>
-<option>Evening</option>
-</select>
-
-<input type="number" placeholder="Milk Qty" name="t5" id="qty">
-<input type="number" placeholder="Fat %" name="t6" id="fat">
-<input type="number" placeholder="SNF" name="t7" id="snf">
-
-<input type="number" placeholder="Rate" name="t8" id="rate" readonly>
-<input type="number" placeholder="Amount" name="t9" id="amount" readonly>
+<div>
+    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">Rate Per Liter (₹)</label>
+    <input type="number" placeholder="Rate" name="t8" id="rate" readonly step="any" value="{{ record.rate|default:'' }}">
+</div>
+<div>
+    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">Total Amount (₹)</label>
+    <input type="number" placeholder="Amount" name="t9" id="amount" readonly step="any" value="{{ record.total|default:'' }}">
+</div>
 
 <button type="submit">Save Milk Entry</button>
 
@@ -161,8 +209,41 @@ button{
 <script>
 
 // Auto date
-document.getElementById("dateField").value =
-    new Date().toISOString().split("T")[0];
+if ("{{ is_edit }}" !== "true") {
+    document.getElementById("dateField").value =
+        new Date().toISOString().split("T")[0];
+}
+
+// Dynamic Variables
+let dynamicFatRate = 7.0;
+let dynamicSnfRate = 3.0;
+let minFat = 3.0;
+let maxFat = 5.5;
+let minRate = 20.0;
+let maxRate = 50.0;
+
+// Fetch rates from API
+function fetchRates() {
+    let type = document.getElementById("milkType").value;
+    fetch(`/api/get_rates/?milk_type=${type}`)
+        .then(res => res.json())
+        .then(data => {
+            if(data.fat_rate) dynamicFatRate = parseFloat(data.fat_rate);
+            if(data.snf_rate) dynamicSnfRate = parseFloat(data.snf_rate);
+            if(data.min_fat !== undefined) minFat = parseFloat(data.min_fat);
+            if(data.max_fat !== undefined) maxFat = parseFloat(data.max_fat);
+            if(data.min_rate !== undefined) minRate = parseFloat(data.min_rate);
+            if(data.max_rate !== undefined) maxRate = parseFloat(data.max_rate);
+            calculate(); // recalculate immediately
+        })
+        .catch(err => console.error("Error fetching rates:", err));
+}
+
+// Initial fetch
+fetchRates();
+
+// Fetch on type change
+document.getElementById("milkType").addEventListener("change", fetchRates);
 
 // Elements
 const farmerId = document.getElementById("farmerId");
@@ -176,14 +257,35 @@ const amount = document.getElementById("amount");
 
 // Auto calculation
 function calculate(){
-    let q=parseFloat(qty.value)||0;
-    let f=parseFloat(fat.value)||0;
-    let s=parseFloat(snf.value)||0;
+    let q = parseFloat(qty.value) || 0;
+    let f = parseFloat(fat.value) || 0;
+    
+    if (f === 0) {
+        rate.value = "";
+        amount.value = "";
+        return;
+    }
 
-    let r=(f*7)+(s*3);
-    rate.value=r.toFixed(2);
-    amount.value=(q*r).toFixed(2);
+    // Apply Boundaries
+    let actualFat = f;
+    if (actualFat < minFat) actualFat = minFat;
+    if (actualFat > maxFat) actualFat = maxFat;
+
+    // Calculate Rate proportionally based on FAT scaling from min to max
+    let r = minRate;
+    if (maxFat > minFat) {
+        let fatRatio = (actualFat - minFat) / (maxFat - minFat);
+        r = minRate + fatRatio * (maxRate - minRate);
+    }
+    
+    // Safety check just in case
+    if (r < minRate) r = minRate;
+    if (r > maxRate) r = maxRate;
+
+    rate.value = r.toFixed(2);
+    amount.value = (q * r).toFixed(2);
 }
+
 qty.oninput = fat.oninput = snf.oninput = calculate;
 
 // Fetch farmer name
@@ -234,9 +336,10 @@ document.getElementById("milkForm").addEventListener("submit", function(e){
                     <tr><td><strong>Farmer ID:</strong></td><td>${document.getElementById("farmerId").value}</td></tr>
                     <tr><td><strong>Farmer Name:</strong></td><td>${document.getElementById("farmerName").value}</td></tr>
                     <tr><td><strong>Session:</strong></td><td>${document.getElementById("session").value}</td></tr>
+                    <tr><td><strong>Type:</strong></td><td>${document.getElementById("milkType").value}</td></tr>
                     <tr><td><strong>Milk Qty:</strong></td><td>${document.getElementById("qty").value} L</td></tr>
                     <tr><td><strong>Fat %:</strong></td><td>${document.getElementById("fat").value}</td></tr>
-                    <tr><td><strong>SNF:</strong></td><td>${document.getElementById("snf").value}</td></tr>
+                    <tr><td><strong>SNF:</strong></td><td>${document.getElementById("snf").value || 'N/A'}</td></tr>
                     <tr><td><strong>Rate:</strong></td><td>₹${document.getElementById("rate").value}</td></tr>
                     <tr><td><strong>Amount:</strong></td><td>₹${document.getElementById("amount").value}</td></tr>
                 </table>

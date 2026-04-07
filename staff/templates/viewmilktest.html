@@ -26,7 +26,7 @@ display:flex;
 
 /* SIDEBAR */
 .sidebar{
-width:180px;
+width:200px;
 background:#0d47a1;
 color:white;
 height:100vh;
@@ -69,7 +69,7 @@ text-align:center;
 
 /* MAIN */
 .main{
-margin-left:180px;
+margin-left:200px;
 width:100%;
 min-height:100vh;
 display:flex;
@@ -153,6 +153,20 @@ font-size:13px;
 background:#b71c1c;
 }
 
+/* EDIT BUTTON */
+.edit-btn{
+padding:6px 14px;
+background:#43a047;
+color:white;
+border-radius:5px;
+text-decoration:none;
+font-size:13px;
+}
+
+.edit-btn:hover{
+background:#2e7d32;
+}
+
 /* FOOTER */
 .footer{
 background:#0d47a1;
@@ -181,23 +195,27 @@ padding-top:20px;
 <body>
 
 <!-- SIDEBAR -->
+<!-- SIDEBAR -->
 <div class="sidebar">
-
-<!-- 🔽 moved down -->
-<div class="sidebar-title">Dairy Operator</div>
-
-<a href="insertmilktest">
-<i class="fa fa-plus"></i> <span>Milk Entry</span>
-</a>
-
-<a href="reports">
-<i class="fa fa-file"></i> <span>Reports</span>
-</a>
-
-<a href="{% url 'logcheck' %}">
-<i class="fa fa-right-from-bracket"></i> <span>Logout</span>
-</a>
-
+    {% if request.session.utype == "manager" %}
+    <div class="sidebar-title">Dairy Manager</div>
+    <a href="/manager_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
+    <a href="/insertfarmer"><i class="fa fa-user-plus"></i><span> Generate Farmer ID</span></a>
+    <a href="/insertmilktest/"><i class="fa fa-plus"></i> <span>Milik Entry</span></a>
+    <a href="/showwmilk"><i class="fa fa-flask"></i> <span>Data Collection</span></a>
+    <a href="/reports/"><i class="fa fa-file"></i> <span>Reports</span></a>
+    <a href="/advance_loan"><i class="fa fa-hand-holding-dollar"></i> <span>Advances</span></a>
+    <a href="/payment_page"><i class="fa fa-money-bill"></i><span> Payments</span></a>
+    <a href="/rate_settings"><i class="fa fa-chart-line"></i><span> Rate Settings</span></a>
+    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
+    {% else %}
+    <div class="sidebar-title">Dairy Operator</div>
+    <a href="/operator_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
+    <a href="/insertmilktest/"><i class="fa fa-plus"></i> <span>Milik Entry</span></a>
+    <a href="/showwmilk"><i class="fa fa-flask"></i> <span>Data Collection</span></a>
+    <a href="/reports/"><i class="fa fa-file"></i> <span>Reports</span></a>
+    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
+    {% endif %}
 </div>
 
 <!-- MAIN -->
@@ -220,11 +238,13 @@ padding-top:20px;
 <th>Name</th>
 <th>Date</th>
 <th>Session</th>
+<th>Type</th>
 <th>Milk Qty</th>
 <th>Fat</th>
 <th>SNF</th>
 <th>Rate</th>
 <th>Total</th>
+<th>Edit</th>
 <th>Delete</th>
 </tr>
 
@@ -234,11 +254,15 @@ padding-top:20px;
 <td>{{ i.name }}</td>
 <td>{{ i.date }}</td>
 <td>{{ i.session }}</td>
+<td>{{ i.milk_type }}</td>
 <td>{{ i.milkqty }}</td>
 <td>{{ i.fat }}</td>
 <td>{{ i.snf }}</td>
 <td>{{ i.rate }}</td>
 <td>{{ i.total }}</td>
+<td>
+<a class="edit-btn" href="{% url 'editmilktest' i.id %}">Edit</a>
+</td>
 <td>
 <a class="delete-btn" href="{% url 'deletemilktest' i.id %}">Delete</a>
 </td>

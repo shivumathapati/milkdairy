@@ -155,13 +155,15 @@ body{
 <!-- SIDEBAR -->
 <div class="sidebar" id="sidebar">
   <div class="sidebar-title">Dairy Manager</div>
-
-  <a href="insertfarmer"><i class="fa fa-user-plus"></i><span> Generate Farmer ID</span></a>
+  <a href="/manager_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
+  <a href="/insertfarmer"><i class="fa fa-user-plus"></i><span> Generate Farmer ID</span></a>
   <a href="#"><i class="fa fa-users"></i><span> Staff Details</span></a>
-  <a href="showwmilk"><i class="fa fa-flask"></i><span> Milk Collection</span></a>
-  <a href="#"><i class="fa fa-file"></i><span> Reports</span></a>
-  <a href="payment_page"><i class="fa fa-money-bill"></i><span> Payments</span></a>
-  <a href="logcheck"><i class="fa fa-right-from-bracket"></i><span> Logout</span></a>
+  <a href="/showwmilk"><i class="fa fa-flask"></i><span> Milk Collection</span></a>
+  <a href="/advance_loan"><i class="fa fa-hand-holding-dollar"></i><span> Advances</span></a>
+  <a href="/reports/"><i class="fa fa-file"></i><span> Reports</span></a>
+  <a href="/payment_page"><i class="fa fa-money-bill"></i><span> Payments</span></a>
+  <a href="/rate_settings"><i class="fa fa-chart-line"></i><span> Rate Settings</span></a>
+  <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i><span> Logout</span></a>
 </div>
 
 <!-- MAIN -->
@@ -206,6 +208,14 @@ body{
         <h3>Reports</h3>
         <p>View daily and monthly dairy reports</p>
       </div>
+
+      <a href="/advance_loan/" style="text-decoration: none; color: inherit;">
+        <div class="card">
+          <i class="fa fa-hand-holding-dollar"></i>
+          <h3>Advances</h3>
+          <p>Manage farmer advances and deductions</p>
+        </div>
+      </a>
     </div>
 
     <!-- ABOUT -->

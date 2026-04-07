@@ -26,7 +26,7 @@ display:flex;
 
 /* SIDEBAR */
 .sidebar{
-width:220px;
+width:200px;
 background:#0d47a1;
 color:white;
 height:100vh;
@@ -64,7 +64,7 @@ width:30px;
 
 /* MAIN */
 .main{
-margin-left:220px;
+margin-left:200px;
 width:100%;
 display:flex;
 flex-direction:column;
@@ -201,16 +201,25 @@ padding:25px;
 
 <!-- SIDEBAR -->
 <div class="sidebar">
-
-  <!-- 🔽 Title moved down -->
-  <div class="sidebar-title">Dairy Manager</div>
-
-  <a href="{% url 'insertfarmer' %}"><i class="fa fa-user-plus"></i><span> Generate Farmer ID</span></a>
-  <a href="#"><i class="fa fa-users"></i><span> Staff Details</span></a>
-  <a href="{% url 'showwmilk' %}"><i class="fa fa-flask"></i><span> Milk Collection</span></a>
-  <a href="#"><i class="fa fa-file"></i><span> Reports</span></a>
-  <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i><span> Logout</span></a>
-
+    {% if request.session.utype == "manager" %}
+    <div class="sidebar-title">Dairy Manager</div>
+    <a href="/manager_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
+    <a href="/insertfarmer"><i class="fa fa-user-plus"></i><span> Generate Farmer ID</span></a>
+    <a href="/insertmilktest/"><i class="fa fa-plus"></i> <span>Milik Entry</span></a>
+    <a href="/showwmilk"><i class="fa fa-flask"></i> <span>Data Collection</span></a>
+    <a href="/reports/"><i class="fa fa-file"></i> <span>Reports</span></a>
+    <a href="/advance_loan"><i class="fa fa-hand-holding-dollar"></i> <span>Advances</span></a>
+    <a href="/payment_page"><i class="fa fa-money-bill"></i><span> Payments</span></a>
+    <a href="/rate_settings"><i class="fa fa-chart-line"></i><span> Rate Settings</span></a>
+    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
+    {% else %}
+    <div class="sidebar-title">Dairy Operator</div>
+    <a href="/operator_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
+    <a href="/insertmilktest/"><i class="fa fa-plus"></i> <span>Milik Entry</span></a>
+    <a href="/showwmilk"><i class="fa fa-flask"></i> <span>Data Collection</span></a>
+    <a href="/reports/"><i class="fa fa-file"></i> <span>Reports</span></a>
+    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
+    {% endif %}
 </div>
 
 <!-- MAIN -->
