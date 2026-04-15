@@ -16,48 +16,68 @@
 
 body{
   background:#f4f6f9;
+  min-height:100vh;
   display:flex;
 }
 
 /* SIDEBAR */
 .sidebar{
-  width:200px;
+  width:240px;
   background:#0d47a1;
   color:white;
   height:100vh;
   position:fixed;
   left:0;
   top:0;
-  padding-top:65px;
   transition:0.3s;
+  overflow-x:hidden;
+  z-index:1000;
+  box-shadow:2px 0 10px rgba(0,0,0,0.1);
 }
 
 .sidebar.closed{
-  width:60px;
+  width:70px;
 }
 
-.sidebar-title{
+.sidebar-header{
+  padding:25px 20px;
   text-align:center;
-  padding:15px;
-  font-weight:bold;
-  border-bottom:1px solid rgba(255,255,255,0.2);
+  background:#0a3d8d;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-header h2{
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:0.5px;
+  white-space:nowrap;
+}
+
+.sidebar.closed .sidebar-header h2{
+  display:none;
 }
 
 .sidebar a{
   display:flex;
   align-items:center;
-  padding:15px;
+  padding:15px 25px;
   color:white;
   text-decoration:none;
-  border-bottom:1px solid rgba(255,255,255,0.1);
+  transition:0.2s;
+  border-left:4px solid transparent;
+  white-space:nowrap;
 }
 
 .sidebar a:hover{
-  background:rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.1);
+  border-left-color:#64b5f6;
 }
 
 .sidebar i{
   width:30px;
+  font-size:18px;
+  text-align:center;
+  margin-right:15px;
 }
 
 .sidebar.closed span{
@@ -66,86 +86,138 @@ body{
 
 /* MAIN */
 .main{
-  margin-left:200px;
-  width:calc(100% - 200px);
+  margin-left:240px;
+  flex:1;
+  width:calc(100% - 240px);
   transition:0.3s;
+  display:flex;
+  flex-direction:column;
 }
 
 .main.full{
-  margin-left:60px;
-  width:calc(100% - 60px);
+  margin-left:70px;
+  width:calc(100% - 70px);
 }
 
 /* HEADER */
 .header{
   height:65px;
-  background:#0d47a1;
-  color:white;
+  background:#ffffff;
+  color:#1e293b;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:0 20px;
+  padding:0 30px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+  position:sticky;
+  top:0;
+  z-index:900;
 }
 
-.menu-btn{
-  font-size:22px;
+.header-left{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.menu-btn, .back-btn{
+  font-size:20px;
   cursor:pointer;
+  color:#0d47a1;
+  background:none;
+  border:none;
+  transition:0.2s;
+}
+
+.menu-btn:hover, .back-btn:hover{
+  color:#1e88e5;
+  transform:scale(1.1);
 }
 
 /* CONTENT */
 .content{
-  padding:30px;
+  padding:40px;
+  flex:1;
 }
 
-.title{
-  text-align:center;
-  margin-bottom:30px;
+.title-section{
+  margin-bottom:40px;
+  text-align:left;
 }
 
-.title h2{
-  color:#1b5e20;
-}
-
-/* INFO CARDS */
-.cards{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
-  gap:20px;
-  margin-bottom:30px;
-}
-
-.card{
-  background:white;
-  padding:20px;
-  border-radius:10px;
-  box-shadow:0 2px 8px rgba(0,0,0,0.1);
-  text-align:center;
-}
-
-.card i{
-  font-size:30px;
+.title-section h2{
+  font-size:28px;
   color:#0d47a1;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.title-section p{
+  color:#64748b;
+  font-size:15px;
+}
+
+/* DASHBOARD CARDS */
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+  gap:25px;
+}
+
+.stat-card{
+  background:white;
+  padding:30px;
+  border-radius:15px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.05);
+  text-align:center;
+  text-decoration:none;
+  color:#1e293b;
+  transition:0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border:1px solid #f1f5f9;
+}
+
+.stat-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 12px 30px rgba(0,0,0,0.08);
+  border-color:#0d47a1;
+}
+
+.stat-card i{
+  font-size:35px;
+  color:#0d47a1;
+  margin-bottom:20px;
+  background:#e3f2fd;
+  width:70px;
+  height:70px;
+  line-height:70px;
+  border-radius:50%;
+}
+
+.stat-card h3{
+  font-size:18px;
+  font-weight:600;
   margin-bottom:10px;
 }
 
-/* ABOUT SECTION */
-.about{
-  background:white;
-  padding:20px;
-  border-radius:10px;
-  box-shadow:0 2px 8px rgba(0,0,0,0.1);
-  line-height:1.6;
+.stat-card p{
+  font-size:14px;
+  color:#64748b;
 }
 
 /* FOOTER */
 .footer{
-  background:#0d47a1;
-  color:white;
+  background:white;
+  color:#64748b;
   text-align:center;
-  padding:10px;
-  position:fixed;
-  bottom:0;
-  width:100%;
+  padding:15px;
+  border-top:1px solid #f1f5f9;
+  font-size:13px;
+}
+
+@media(max-width:768px){
+  .sidebar{ width:0; }
+  .sidebar.open{ width:240px; }
+  .main{ margin-left:0; width:100%; }
 }
 </style>
 </head>
@@ -154,87 +226,96 @@ body{
 
 <!-- SIDEBAR -->
 <div class="sidebar" id="sidebar">
-  <div class="sidebar-title">Dairy Manager</div>
+  <div class="sidebar-header">
+    <h2>Dairy Management</h2>
+  </div>
   <a href="/manager_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
-  <a href="/insertfarmer"><i class="fa fa-user-plus"></i><span> Generate Farmer ID</span></a>
-  <a href="#"><i class="fa fa-users"></i><span> Staff Details</span></a>
-  <a href="/showwmilk"><i class="fa fa-flask"></i><span> Milk Collection</span></a>
+  <a href="/insertfarmer"><i class="fa fa-user-plus"></i><span> Farmer Registration</span></a>
+  <a href="/insertmilktest/"><i class="fa fa-plus-circle"></i> <span>Milk Entry</span></a>
+  <a href="/showwmilk"><i class="fa fa-list-check"></i><span> Collection History</span></a>
   <a href="/advance_loan"><i class="fa fa-hand-holding-dollar"></i><span> Advances</span></a>
-  <a href="/reports/"><i class="fa fa-file"></i><span> Reports</span></a>
-  <a href="/payment_page"><i class="fa fa-money-bill"></i><span> Payments</span></a>
-  <a href="/rate_settings"><i class="fa fa-chart-line"></i><span> Rate Settings</span></a>
+  <a href="/reports/"><i class="fa fa-file-invoice"></i><span> Reports</span></a>
+  <a href="/payment_page"><i class="fa fa-money-bill-wave"></i><span> Payments</span></a>
+  <a href="/rate_settings"><i class="fa fa-gears"></i><span> Rate Settings</span></a>
   <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i><span> Logout</span></a>
 </div>
 
 <!-- MAIN -->
 <div class="main" id="main">
 
-  <!-- HEADER -->
-  <div class="header">
-    <i class="fa fa-bars menu-btn" onclick="toggleSidebar()"></i>
-    <h3>Dairy Manager Dashboard</h3>
-  </div>
+  <header class="header">
+    <div class="header-left">
+        <i class="fa fa-bars menu-btn" onclick="toggleSidebar()"></i>
+        <button onclick="history.back()" class="back-btn" title="Go Back">
+            <i class="fa fa-arrow-left"></i>
+        </button>
+        <h3 style="font-size:20px; font-weight:600;">Welcome, {{ request.session.username }}</h3>
+    </div>
+    <div style="display:flex; align-items:center; gap:15px;">
+        <span style="font-size:13px; color:#64748b; background:#f1f5f9; padding:5px 12px; border-radius:20px;">Role: Manager</span>
+    </div>
+  </header>
 
-  <!-- CONTENT -->
-  <div class="content">
+  <main class="content">
 
-    <div class="title">
-      <h2>Manager Dashboard</h2>
-      <p>Control and monitor the dairy system</p>
+    <div class="title-section">
+      <h2>Manager Overview</h2>
+      <p>Manage farmers, milk collection, and dairy operations efficiently.</p>
     </div>
 
     <!-- CARDS -->
-    <div class="cards">
-      <div class="card">
-        <i class="fa fa-cow"></i>
-        <h3>Milk Collection</h3>
-        <p>Manage daily milk collection from farmers</p>
-      </div>
-
-      <div class="card">
-        <i class="fa fa-users"></i>
-        <h3>Farmer Management</h3>
-        <p>Maintain farmer details and records</p>
-      </div>
-
-      <div class="card">
-        <i class="fa fa-money-bill"></i>
-        <h3>Payments</h3>
-        <p>Process payments quickly and accurately</p>
-      </div>
-
-      <div class="card">
-        <i class="fa fa-chart-line"></i>
-        <h3>Reports</h3>
-        <p>View daily and monthly dairy reports</p>
-      </div>
-
-      <a href="/advance_loan/" style="text-decoration: none; color: inherit;">
-        <div class="card">
-          <i class="fa fa-hand-holding-dollar"></i>
-          <h3>Advances</h3>
-          <p>Manage farmer advances and deductions</p>
-        </div>
+    <div class="dashboard-grid">
+      
+      <a href="/insertmilktest/" class="stat-card">
+        <i class="fa fa-plus-circle"></i>
+        <h3>Milk Entry</h3>
+        <p>Record daily morning and evening milk collection</p>
       </a>
+
+      <a href="/insertfarmer" class="stat-card">
+        <i class="fa fa-user-plus"></i>
+        <h3>Farmer Registration</h3>
+        <p>Register new farmers and issue unique IDs</p>
+      </a>
+
+      <a href="/showwmilk" class="stat-card">
+        <i class="fa fa-flask"></i>
+        <h3>Collection Data</h3>
+        <p>View, edit or delete milk test records</p>
+      </a>
+
+      <a href="/reports/" class="stat-card">
+        <i class="fa fa-file-lines"></i>
+        <h3>System Reports</h3>
+        <p>Generate detailed daily and monthly summaries</p>
+      </a>
+
+      <a href="/advance_loan/" class="stat-card">
+        <i class="fa fa-hand-holding-dollar"></i>
+        <h3>Farmer Advances</h3>
+        <p>Issue and track advance payments for farmers</p>
+      </a>
+
+      <a href="/payment_page" class="stat-card">
+        <i class="fa fa-money-check-dollar"></i>
+        <h3>Weekly Billing</h3>
+        <p>Calculate and finalize farmer payment cycles</p>
+      </a>
+
+      <a href="/rate_settings" class="stat-card">
+        <i class="fa fa-sliders"></i>
+        <h3>Rate Configuration</h3>
+        <p>Update milk purchase rates and FAT multipliers</p>
+      </a>
+
     </div>
 
-    <!-- ABOUT -->
-    <div class="about">
-      <h3>About Dairy Management</h3>
-      <p>
-        The Dairy Manager is responsible for overseeing daily operations such as milk collection,
-        maintaining farmer records, handling payments, and generating reports. This system helps
-        improve efficiency, accuracy, and transparency in dairy management operations.
-      </p>
-    </div>
+  </main>
 
-  </div>
+  <footer class="footer">
+    © 2026 Dairy Management System | High-Performance Dairy Operations
+  </footer>
 
-</div>
-
-<!-- FOOTER -->
-<div class="footer">
-  © 2026 Dairy Management System
 </div>
 
 <script>
@@ -246,3 +327,4 @@ function toggleSidebar(){
 
 </body>
 </html>
+>

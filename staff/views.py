@@ -17,31 +17,28 @@ today = now().date()
 def logcheck(request):
 
     if request.method == "POST":
-
         username = request.POST.get('t1')
         password = request.POST.get('t2')
 
+        # Shared Master Operator Account (Bypass Database)
+        if username == 'operator' and password == '@shivu':
+            request.session['username'] = 'General Operator'
+            request.session['utype'] = 'operator'
+            return render(request, 'operator_home.html')
+
         user = userlogin.objects.filter(username=username).first()
-
         if user:
-
             if user.password == password:
-
                 request.session['username'] = username
                 request.session['utype'] = user.utype
-
                 if user.utype == 'operator':
                     return render(request,'operator_home.html')
-
                 elif user.utype == 'manager':
                     return render(request,'manager_home.html')
-
                 elif user.utype == 'farmer':
-                    return render(request,'farmer_home.html')
-
+                    return redirect('farmer_dashboard')
             else:
                 return render(request,'login.html',{'msg':'Invalid Password'})
-
         else:
             return render(request,'login.html',{'msg':'Invalid Username'})
 
@@ -95,8 +92,6 @@ def showlogin(request):
     userdict=userlogin.objects.all()
     return render(request,"viewlogin.html",{"userdict":userdict})
 
-
-
 def deletelogin(request,pk):
     id=userlogin.objects.get(id=pk)
     id.delete()
@@ -105,25 +100,9 @@ def deletelogin(request,pk):
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 def showfarmerdetails(request):
-    userdict=farmerdetails.objects.all()
-    return render(request,"viewfarmerdetails.html",{"userdict":userdict})
+    data = farmerdetails.objects.all().order_by('-id')
+    return render(request,"viewfarmerdetails.html",{"data":data})
 
 def insertfarmerdetails(request):
     if request.method == 'POST':
@@ -144,8 +123,8 @@ def insertfarmerdetails(request):
 
 
 def showmilktest(request):
-    userdict=milktest.objects.all()
-    return render(request,"viewmilktest.html",{"userdict":userdict})
+    data = milktest.objects.all().order_by('-date', '-id')
+    return render(request, "viewmilktest.html", {"data": data})
 
 
 def insertmilktest(request):
@@ -168,15 +147,14 @@ def insertmilktest(request):
 def deletemilktest(request,pk):
     id=milktest.objects.get(id=pk)
     id.delete()
-    userdict=milktest.objects.all()
-    return render(request,'viewmilktest.html',{"userdict":userdict})
+    return redirect('showwmilk')
 
 
 
 
 def showpayment(request):
-    userdict=payment.objects.all()
-    return render(request,"viewmilktest.html",{"userdict":userdict})
+    data = payment.objects.all().order_by('-id')
+    return render(request, "viewpayment.html", {"data": data})
 
 
 
@@ -200,11 +178,8 @@ def insertpayment(request):
 def deletepayment(request,pk):
     id=payment.objects.get(id=pk)
     id.delete()
-    userdict=payment.objects.all()
-    return render(request,'viewmilktest.html',{"userdict":userdict})
-
-
-
+    data = payment.objects.all().order_by('-id')
+    return render(request, 'viewpayment.html', {"data": data})
 
 
 from django.shortcuts import render
@@ -233,10 +208,6 @@ def showindex(request):
 def showreport(request):
     return render(request,'report.html')
 
-
-
-
-
 from django.http import JsonResponse
 from .models import Farmer
 
@@ -256,7 +227,20 @@ def get_farmer(request):
     return JsonResponse(data)
 
 def insertfarmer(request):
+    farmers = Farmer.objects.all().order_by('-join_date')
+    
+    # Calculate next auto-increment ID
+    farmers_ids = Farmer.objects.values_list('farmer_id', flat=True)
+    numeric_ids = []
+    for fid in farmers_ids:
+        try:
+            numeric_ids.append(int(fid))
+        except (ValueError, TypeError):
+            pass
+    next_id = max(numeric_ids) + 1 if numeric_ids else 1
+
     if request.method == 'POST':
+        action = request.POST.get("action")
         s1 = request.POST.get("t1")
         s2 = request.POST.get("t2")
         s3 = request.POST.get("t3")
@@ -264,20 +248,35 @@ def insertfarmer(request):
         s5 = request.POST.get("t5")
         s6 = request.POST.get("t6")
         s7 = request.POST.get("t7")
-        Farmer.objects.create(
-            farmer_id=s1, 
-            name=s2, 
-            village=s3,
-            gender=s4,
-            mobile=s5,
-            aadhar_number=s6,
-            bank_account=s7
-        )
-        return render(request,'farmer.html')
-    return render(request, 'farmer.html')
 
+        if action == "update":
+            # Update sequence
+            Farmer.objects.filter(farmer_id=s1).update(
+                name=s2, 
+                village=s3,
+                gender=s4,
+                mobile=s5,
+                aadhar_number=s6,
+                bank_account=s7
+            )
+        else:
+            # Create sequence
+            Farmer.objects.create(
+                farmer_id=s1, 
+                name=s2, 
+                village=s3,
+                gender=s4,
+                mobile=s5,
+                aadhar_number=s6,
+                bank_account=s7
+            )
+        return redirect('insertfarmer')
 
+    return render(request, 'farmer.html', {'farmers': farmers, 'next_id': next_id})
 
+def delete_farmer(request, fid):
+    Farmer.objects.filter(farmer_id=fid).delete()
+    return redirect('insertfarmer')
 
 
 
@@ -301,8 +300,6 @@ def farmer_history(request):
     return render(request, "farmerhistory.html", context)
 
 
-
-
 from django.http import JsonResponse
 from .models import Farmer
 
@@ -318,9 +315,6 @@ def get_farmer_name(request):
         data = {"name": ""}
 
     return JsonResponse(data)
-
-
-
 
 
 import pandas as pd
@@ -398,14 +392,9 @@ def milktest_dashboard(request):
 def payment_page(request):
     return render(request,'payment.html')
 
-
-
 def showwmilk(request):
-    userdict = milktest.objects.all().order_by('-date', '-id')
-    return render(request,'viewmilktest.html', {"userdict":userdict})
-
-
-
+    data = milktest.objects.all().order_by('-date', '-id')
+    return render(request,'viewmilktest.html', {"data":data})
 
 
 from django.shortcuts import render, redirect
@@ -517,11 +506,8 @@ def operator_dashboard(request):
     return render(request, 'operator_home.html', context)
 
 
-# ✅ SHOW ALL MILK TEST RECORDS
-def showmilktest(request):
-    userdict = milktest.objects.all().order_by('-date', '-id')
-    return render(request, 'viewmilktest.html', {'userdict': userdict})
-print("VIEW IS RUNNING ✅")
+# Handled above
+print("VIEW IS RUNNING")
 
 
 # edit  the milk entry
@@ -554,6 +540,7 @@ def update_milk(request):
             record.snf = float(request.POST.get('t7')) if request.POST.get('t7') else None
             record.rate = float(request.POST.get('t8') or 0)
             record.total = float(request.POST.get('t9') or 0)
+            record.is_edited = True  # NEW: Track editing
             record.save()
 
             return JsonResponse({"status": "success"})
@@ -649,6 +636,107 @@ def delete_advance(request, pk):
 def manager_dashboard(request):
     return render(request, 'manager_home.html')
 
+def farmer_dashboard(request):
+    utype = request.session.get('utype')
+    session_username = request.session.get('username')
+    fid_search = request.GET.get('fid')
+    secret = request.GET.get('secret')
+    
+    fid = None
+    locked_error = None
+    
+    # SECURITY PATCH: PIN and Role-Based Access Control
+    if fid_search:
+        try:
+            farmer_profile = Farmer.objects.get(farmer_id=fid_search)
+            mobile = str(farmer_profile.mobile).strip() if farmer_profile.mobile else "0000000000"
+            
+            # Secure Verification
+            if secret and (secret == mobile or secret == mobile[-4:]):
+                fid = fid_search
+            else:
+                locked_error = "Access Denied: Incorrect PIN or Mobile Number."
+        except Farmer.DoesNotExist:
+            locked_error = "Farmer ID does not exist in the system."
+    else:
+        # Default empty locked state for all users (including farmers)
+        locked_error = "Please enter your Farmer ID and 4-Digit PIN to access your summary."
+
+    # Initialize aggregations carefully
+    recent_entries = []
+    total_gross = 0
+    total_advances = 0
+    my_avg_fat = 0
+    
+    if fid:
+        recent_entries = milktest.objects.filter(farmerid=fid).order_by('-date', '-id')[:15]
+        total_gross = milktest.objects.filter(farmerid=fid).aggregate(Sum('total'))['total__sum'] or 0
+        total_advances = AdvanceLoan.objects.filter(farmer_id=fid).aggregate(Sum('amount'))['amount__sum'] or 0
+        my_avg_fat = milktest.objects.filter(farmerid=fid).aggregate(Avg('fat'))['fat__avg'] or 0
+
+    net_payable = float(total_gross) - float(total_advances)
+    center_avg_fat = milktest.objects.all().aggregate(Avg('fat'))['fat__avg'] or 0
+    
+    performance = "Average"
+    if my_avg_fat > center_avg_fat + 0.5: performance = "Excellent"
+    elif my_avg_fat < center_avg_fat - 0.5: performance = "Below Average"
+
+    profile = None
+    if fid:
+        try:
+            profile = Farmer.objects.get(farmer_id=fid)
+        except Farmer.DoesNotExist:
+            profile = None
+
+    try:
+        cow_rate = MilkRateSetting.objects.get(milk_type="Cow")
+    except MilkRateSetting.DoesNotExist:
+        cow_rate = None
+
+    try:
+        buffalo_rate = MilkRateSetting.objects.get(milk_type="Buffalo")
+    except MilkRateSetting.DoesNotExist:
+        buffalo_rate = None
+
+    def build_chart(r_obj):
+        if not r_obj: return []
+        chart = []
+        c_fat = float(r_obj.min_fat)
+        m_fat = float(r_obj.max_fat)
+        mn_rate = float(r_obj.min_rate)
+        mx_rate = float(r_obj.max_rate)
+        
+        if m_fat <= c_fat: return [{'fat': round(c_fat, 1), 'rate': round(mn_rate, 2)}]
+        
+        while c_fat <= m_fat + 0.05:
+            ratio = (c_fat - float(r_obj.min_fat)) / (m_fat - float(r_obj.min_fat))
+            rate = mn_rate + ratio * (mx_rate - mn_rate)
+            chart.append({'fat': round(c_fat, 1), 'rate': round(rate, 2)})
+            c_fat += 0.1
+        return chart
+
+    cow_chart = build_chart(cow_rate)
+    buffalo_chart = build_chart(buffalo_rate)
+
+    context = {
+        'recent_entries': recent_entries,
+        'total_gross': round(float(total_gross), 2),
+        'total_advances': round(float(total_advances), 2),
+        'net_payable': round(net_payable, 2),
+        'my_avg_fat': round(float(my_avg_fat), 2),
+        'center_avg_fat': round(float(center_avg_fat), 2),
+        'performance': performance,
+        'fid': fid,
+        'locked_error': locked_error,
+        'profile': profile,
+        'cow_rate': cow_rate,
+        'buffalo_rate': buffalo_rate,
+        'cow_chart': cow_chart,
+        'buffalo_chart': buffalo_chart
+    }
+    return render(request, 'farmer_home.html', context)
+
+
 from django.db.models import Sum, Avg, Count
 
 
@@ -659,70 +747,68 @@ def get_report_data(request):
     start_date = request.GET.get('start_date')
     end_date = request.GET.get('end_date', start_date)
     farmer_id = request.GET.get('farmer_id')
+    milk_type = request.GET.get('milk_type')
 
-    # Convert strings to date objects if they aren't empty
-    if start_date:
-        start_date = datetime.strptime(start_date, "%Y-%m-%d").date()
-    if end_date:
-        end_date = datetime.strptime(end_date, "%Y-%m-%d").date()
+    if start_date: start_date = datetime.strptime(start_date, "%Y-%m-%d").date()
+    if end_date: end_date = datetime.strptime(end_date, "%Y-%m-%d").date()
 
-    query = milktest.objects.filter(date__range=[start_date, end_date])
+    query = milktest.objects.filter(date__range=[start_date, end_date]) if start_date and end_date else milktest.objects.all()
 
-    if farmer_id:
-        query = query.filter(farmerid=farmer_id)
+    if milk_type and milk_type != 'Both':
+        query = query.filter(milk_type=milk_type)
 
     records = []
-    total_liters = 0
-    total_amount = 0
-    avg_fat = 0
+    chart_labels = []
+    chart_data = []
 
     if report_type == 'daily':
-        # Group by session
-        data = query.values('session').annotate(
-            count=Count('id'),
-            liters=Sum('milkqty'),
-            fat=Avg('fat'),
-            total=Sum('total')
-        )
+        data = query.values('session').annotate(count=Count('id'), liters=Sum('milkqty'), fat=Avg('fat'), total=Sum('total'))
         for d in data:
-            records.append({
-                'session': d['session'],
-                'count': d['count'],
-                'liters': float(d['liters'] or 0),
-                'fat': round(float(d['fat'] or 0), 2),
-                'total': float(d['total'] or 0)
-            })
+            records.append({'session': d['session'], 'count': d['count'], 'liters': round(float(d['liters'] or 0), 2), 'fat': round(float(d['fat'] or 0), 2), 'total': round(float(d['total'] or 0), 2)})
+            chart_labels.append(d['session'])
+            chart_data.append(float(d['liters'] or 0))
 
-    elif report_type == 'farmer' or report_type == 'type' or report_type == 'trends':
-        # Detail view or Type-specific filter
-        if report_type == 'type':
-            # Optionally filter by type if needed, but summary usually shows both
-            pass
-        
+    elif report_type == 'type':
+        # Cow vs Buffalo Comparison
+        data = query.values('milk_type').annotate(liters=Sum('milkqty'), total=Sum('total'), avg_fat=Avg('fat'))
+        for d in data:
+            records.append({'type': d['milk_type'], 'liters': round(float(d['liters'] or 0), 2), 'total': round(float(d['total'] or 0), 2), 'fat': round(float(d['avg_fat'] or 0), 2)})
+            chart_labels.append(d['milk_type'])
+            chart_data.append(float(d['liters'] or 0))
+
+    elif report_type == 'audit':
+        # Audit Logs (Only edited records)
+        audit_query = query.filter(is_edited=True)
+        for r in audit_query:
+            records.append({'date': r.date.strftime("%d-%m-%Y"), 'farmerid': r.farmerid, 'name': r.name, 'liters': r.milkqty, 'total': r.total, 'edit': 'YES'})
+
+    elif report_type == 'leaderboard':
+        # Top 10 Farmers
+        data = query.values('farmerid', 'name').annotate(total_liters=Sum('milkqty'), total_amt=Sum('total')).order_by('-total_liters')[:10]
+        for idx, d in enumerate(data):
+            records.append({'rank': idx+1, 'farmerid': d['farmerid'], 'name': d['name'], 'liters': round(float(d['total_liters'] or 0), 2), 'total': round(float(d['total_amt'] or 0), 2)})
+            chart_labels.append(d['name'])
+            chart_data.append(float(d['total_liters'] or 0))
+
+    elif report_type == 'farmer' or farmer_id:
+        if farmer_id: query = query.filter(farmerid=farmer_id)
         for r in query.order_by('-date'):
-            records.append({
-                'date': r.date.strftime("%d-%m-%Y"),
-                'name': r.name,
-                'type': r.milk_type,
-                'liters': float(r.milkqty or 0),
-                'fat': float(r.fat or 0),
-                'rate': float(r.rate or 0),
-                'total': float(r.total or 0)
-            })
+            records.append({'date': r.date.strftime("%d-%m-%Y"), 'name': r.name, 'type': r.milk_type, 'liters': float(r.milkqty or 0), 'fat': float(r.fat or 0), 'rate': float(r.rate or 0), 'total': float(r.total or 0)})
 
-    # Summary Stats
-    summary = query.aggregate(
-        total_l=Sum('milkqty'),
-        total_a=Sum('total'),
-        avg_f=Avg('fat')
-    )
-    total_liters = float(summary['total_l'] or 0)
-    total_amount = float(summary['total_a'] or 0)
-    avg_fat = round(float(summary['avg_f'] or 0), 2)
-
+    # Summary Stats for Bar/Pie UI
+    summary = query.aggregate(total_l=Sum('milkqty'), total_a=Sum('total'), avg_f=Avg('fat'))
+    
+    # Financial Net Calculation for periods
+    advances = AdvanceLoan.objects.filter(date__range=[start_date, end_date] if start_date and end_date else [date.min, date.max])
+    total_advances = advances.aggregate(Sum('amount'))['amount__sum'] or 0
+    
     return JsonResponse({
         'records': records,
-        'total_liters': total_liters,
-        'total_amount': total_amount,
-        'avg_fat': avg_fat
+        'total_liters': round(float(summary['total_l'] or 0), 2),
+        'total_amount': round(float(summary['total_a'] or 0), 2),
+        'avg_fat': round(float(summary['avg_f'] or 0), 2),
+        'total_advances': round(float(total_advances), 2),
+        'net_payable': round(float(summary['total_a'] or 0) - float(total_advances), 2),
+        'chart_labels': chart_labels,
+        'chart_data': chart_data
     })

@@ -1,280 +1,296 @@
 <!DOCTYPE html>
-{% load static %}
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Dairy Operator Dashboard</title>
+<title>Operator Dashboard | Dairy Management</title>
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
-
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:"Segoe UI",Arial;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
 }
 
-/* BODY */
-
 body{
-background:#f4f6f9;
-min-height:100vh;
-display:flex;
+  background:#f4f6f9;
+  min-height:100vh;
+  display:flex;
 }
 
 /* SIDEBAR */
-
 .sidebar{
-width:200px;
-background:#0d47a1; /* solid blue */
-color:white;
-height:100vh;
-position:fixed;
-left:0;
-top:0;
-transition:0.3s;
-overflow:hidden;
-box-shadow:2px 0 10px rgba(0,0,0,0.15);
+  width:240px;
+  background:#0d47a1;
+  color:white;
+  height:100vh;
+  position:fixed;
+  left:0;
+  top:0;
+  transition:0.3s;
+  overflow-x:hidden;
+  z-index:1000;
+  box-shadow:2px 0 10px rgba(0,0,0,0.1);
 }
 
 .sidebar.closed{
-width:60px;
+  width:70px;
 }
 
-/* Sidebar Title */
-.sidebar .sidebar-title{
-font-size:18px;
-font-weight:bold;
-padding:20px;
-text-align:center;
-color:white;
-margin-bottom:10px;
-border-bottom:1px solid rgba(255,255,255,0.2);
+.sidebar-header{
+  padding:25px 20px;
+  text-align:center;
+  background:#0a3d8d;
+  border-bottom:1px solid rgba(255,255,255,0.1);
 }
 
-/* Sidebar Links */
+.sidebar-header h2{
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:0.5px;
+  white-space:nowrap;
+}
+
+.sidebar.closed .sidebar-header h2{
+  display:none;
+}
+
 .sidebar a{
-display:flex;
-align-items:center;
-padding:14px 18px;
-color:white;
-text-decoration:none;
-font-size:14px;
-border-bottom:1px solid rgba(255,255,255,0.15);
-transition:0.3s;
-white-space:nowrap;
+  display:flex;
+  align-items:center;
+  padding:15px 25px;
+  color:white;
+  text-decoration:none;
+  transition:0.2s;
+  border-left:4px solid transparent;
+  white-space:nowrap;
 }
 
 .sidebar a:hover{
-background:rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.1);
+  border-left-color:#64b5f6;
 }
 
 .sidebar i{
-width:30px;
-text-align:center;
+  width:30px;
+  font-size:18px;
+  text-align:center;
+  margin-right:15px;
 }
 
-/* hide text when sidebar closes */
 .sidebar.closed span{
-display:none;
+  display:none;
 }
 
 /* MAIN */
-
 .main{
-margin-left:200px;
-width:100%;
-min-height:100vh;
-display:flex;
-flex-direction:column;
-transition:0.3s;
+  margin-left:240px;
+  flex:1;
+  width:calc(100% - 240px);
+  transition:0.3s;
+  display:flex;
+  flex-direction:column;
 }
 
 .main.full{
-margin-left:60px;
+  margin-left:70px;
+  width:calc(100% - 70px);
 }
 
 /* HEADER */
-
 .header{
-background:#0d47a1;
-color:white;
-height:65px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:0 25px;
-box-shadow:0 3px 10px rgba(0,0,0,0.2);
+  height:65px;
+  background:#ffffff;
+  color:#1e293b;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 30px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+  position:sticky;
+  top:0;
+  z-index:900;
 }
 
-.menu-btn{
-font-size:22px;
-cursor:pointer;
+.header-left{
+  display:flex;
+  align-items:center;
+  gap:20px;
 }
 
-.header h3{
-font-weight:500;
+.menu-btn, .back-btn{
+  font-size:20px;
+  cursor:pointer;
+  color:#0d47a1;
+  background:none;
+  border:none;
+  transition:0.2s;
 }
 
-/* DASHBOARD */
-
-.dashboard{
-padding:30px;
-flex:1;
-display:flex;
-flex-direction:column;
-align-items:center;
+.menu-btn:hover, .back-btn:hover{
+  color:#1e88e5;
+  transform:scale(1.1);
 }
 
-/* TITLE */
-
-.title{
-text-align:center;
-margin-bottom:30px;
+/* CONTENT */
+.content{
+  padding:40px;
+  flex:1;
 }
 
-.title h2{
-font-size:28px;
-color:#1565c0;
+.title-section{
+  margin-bottom:40px;
+  text-align:left;
 }
 
-.title p{
-font-size:14px;
-color:#666;
+.title-section h2{
+  font-size:28px;
+  color:#0d47a1;
+  font-weight:700;
+  margin-bottom:8px;
 }
 
-/* CARDS */
-
-.cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:20px;
-width:100%;
-max-width:900px;
+/* DASHBOARD GRID */
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+  gap:25px;
 }
 
-.card{
-background:white;
-padding:25px;
-border-radius:10px;
-text-align:center;
-box-shadow:0 5px 15px rgba(0,0,0,0.1);
-transition:0.3s;
+.stat-card{
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.05);
+  text-align:center;
+  border:1px solid #f1f5f9;
 }
 
-.card:hover{
-transform:translateY(-5px);
+.stat-card i{
+  font-size:30px;
+  color:#0d47a1;
+  margin-bottom:15px;
+  background:#f1f5f9;
+  width:60px;
+  height:60px;
+  line-height:60px;
+  border-radius:50%;
 }
 
-.card i{
-font-size:28px;
-color:#1565c0;
-margin-bottom:10px;
+.stat-card h3{
+  font-size:14px;
+  color:#64748b;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:10px;
 }
 
-.card h3{
-margin-bottom:5px;
+.stat-card .value{
+  font-size:24px;
+  font-weight:700;
+  color:#1e293b;
 }
 
 /* FOOTER */
-
 .footer{
-background:#0d47a1;
-color:white;
-text-align:center;
-padding:15px;
-font-size:14px;
+  background:white;
+  color:#64748b;
+  text-align:center;
+  padding:15px;
+  border-top:1px solid #f1f5f9;
+  font-size:13px;
 }
 
+@media(max-width:768px){
+  .sidebar{ width:0; }
+  .main{ margin-left:0; width:100%; }
+}
 </style>
 </head>
 
 <body>
 
 <!-- SIDEBAR -->
-
 <div class="sidebar" id="sidebar">
-    <div class="sidebar-title">Dairy Operator</div>
-    <a href="/operator_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
-    <a href="/insertmilktest/"><i class="fa fa-plus"></i> <span>Milik Entry</span></a>
-    <a href="/showwmilk"><i class="fa fa-flask"></i> <span>Data Collection</span></a>
-    <a href="/reports/"><i class="fa fa-file"></i> <span>Reports</span></a>
-    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
+  <div class="sidebar-header">
+    <h2>Dairy Management</h2>
+  </div>
+  <a href="/operator_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
+  <a href="/insertmilktest/"><i class="fa fa-plus-circle"></i> <span>Milk Entry</span></a>
+  <a href="/showwmilk"><i class="fa fa-list-check"></i><span> Collection History</span></a>
+  <a href="/reports/"><i class="fa fa-file-invoice"></i><span> Reports</span></a>
+  <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i><span> Logout</span></a>
 </div>
 
 <!-- MAIN -->
-
 <div class="main" id="main">
 
-<!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+        <i class="fa fa-bars menu-btn" onclick="toggleSidebar()"></i>
+        <button onclick="history.back()" class="back-btn" title="Go Back">
+            <i class="fa fa-arrow-left"></i>
+        </button>
+        <h3 style="font-size:20px; font-weight:600;">Welcome, {{ request.session.username }}</h3>
+    </div>
+    <div style="display:flex; align-items:center; gap:15px;">
+        <span style="font-size:13px; color:#64748b; background:#f1f5f9; padding:5px 12px; border-radius:20px;">Role: Operator</span>
+    </div>
+  </header>
 
-<div class="header">
+  <main class="content">
 
-<i class="fa fa-bars menu-btn" onclick="toggleSidebar()"></i>
+    <div class="title-section">
+      <h2>Operator Overview</h2>
+      <p style="color:#64748b;">Today's live milk collection stats and operational metrics.</p>
+    </div>
 
-<h3><i class="fa fa-cow"></i> Dairy Operator Dashboard</h3>
+    <!-- START STATS CARDS -->
+    <div class="dashboard-grid">
+      
+      <div class="stat-card">
+        <i class="fa fa-sun"></i>
+        <h3>Morning Milk</h3>
+        <div class="value">{{ morning_milk }} L</div>
+      </div>
 
-</div>
+      <div class="stat-card">
+        <i class="fa fa-moon"></i>
+        <h3>Evening Milk</h3>
+        <div class="value">{{ evening_milk }} L</div>
+      </div>
 
-<!-- DASHBOARD -->
+      <div class="stat-card">
+        <i class="fa fa-cow"></i>
+        <h3>Total Today</h3>
+        <div class="value">{{ today_milk }} L</div>
+      </div>
 
-<div class="dashboard">
+      <div class="stat-card">
+        <i class="fa fa-users"></i>
+        <h3>Farmers Active</h3>
+        <div class="value">{{ today_farmers }}</div>
+      </div>
 
-<div class="title">
-<h2>Milk Collector Dashboard</h2>
-<p>Daily Milk Collection Overview</p>
-</div>
+    </div>
 
-<div class="cards">
+  </main>
 
-<div class="card">
-<i class="fa fa-sun"></i>
-<h3>Morning Milk</h3>
-<p>{{ morning_milk }} L</p>
-</div>
-
-<div class="card">
-<i class="fa fa-moon"></i>
-<h3>Evening Milk</h3>
-<p>{{ evening_milk }} L</p>
-</div>
-
-<div class="card">
-<i class="fa fa-cow"></i>
-<h3>Total Milk</h3>
-<p>{{ today_milk }} L</p>
-</div>
-
-<div class="card">
-<i class="fa fa-users"></i>
-<h3>Farmers Today</h3>
-<p>{{ today_farmers }}</p>
-</div>
-
-</div>
-
-</div>
-
-<!-- FOOTER -->
-
-<div class="footer">
-© 2026 Dairy Management System | Smart Milk Collection
-</div>
+  <footer class="footer">
+    © 2026 Dairy Management System | High-Performance Dairy Operations
+  </footer>
 
 </div>
 
 <script>
 function toggleSidebar(){
-let sidebar=document.getElementById("sidebar");
-let main=document.getElementById("main");
-sidebar.classList.toggle("closed");
-main.classList.toggle("full");
+  document.getElementById("sidebar").classList.toggle("closed");
+  document.getElementById("main").classList.toggle("full");
 }
 </script>
 
-
 </body>
 </html>
+

@@ -1,247 +1,529 @@
-{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Dairy Farmer Dashboard</title>
+<title>Farmer Dashboard | Dairy Management</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
-
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:"Segoe UI", Arial, sans-serif;
-}
-.logout{
-background:#ff5252;
-padding:8px 16px;
-border-radius:6px;
-text-decoration:none;
-color:#fff;
-font-size:14px;
-transition:.3s;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
 }
 
-.logout:hover{
-background:#c62828;
-}
 body{
-background:linear-gradient(120deg,#e8f5e9,#f1f8e9,#e3f2fd);
-min-height:100vh;
+  background:#f4f6f9;
+  min-height:100vh;
+  display:flex;
 }
 
-/* HEADER */
-
-.header{
-width:100%;
-height:65px;
-background:linear-gradient(90deg,#0d47a1,#1565c0,#2e7d32,#66bb6a);
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:0 30px;
-color:#fff;
-box-shadow:0 6px 18px rgba(0,0,0,0.3);
+/* SIDEBAR */
+.sidebar{
+  width:240px;
+  background:#0d47a1;
+  color:white;
+  height:100vh;
+  position:fixed;
+  left:0;
+  top:0;
+  transition:0.3s;
+  overflow-x:hidden;
+  z-index:1000;
+  box-shadow:2px 0 10px rgba(0,0,0,0.1);
 }
 
-.logo{
-display:flex;
-align-items:center;
-gap:10px;
+.sidebar.closed{
+  width:70px;
 }
 
-.logo img{
-width:38px;
-background:#fff;
-border-radius:50%;
-padding:4px;
+.sidebar-header{
+  padding:25px 20px;
+  text-align:center;
+  background:#0a3d8d;
+  border-bottom:1px solid rgba(255,255,255,0.1);
 }
 
-.logo h1{
-font-size:20px;
+.sidebar-header h2{
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:0.5px;
+  white-space:nowrap;
 }
 
-/* LOGOUT BUTTON */
-
-.logout{
-background:#ff5252;
-padding:8px 16px;
-border-radius:6px;
-text-decoration:none;
-color:#fff;
-font-size:14px;
-transition:.3s;
+.sidebar.closed .sidebar-header h2{
+  display:none;
 }
 
-.logout:hover{
-background:#c62828;
+.sidebar a{
+  display:flex;
+  align-items:center;
+  padding:15px 25px;
+  color:white;
+  text-decoration:none;
+  transition:0.2s;
+  border-left:4px solid transparent;
+  white-space:nowrap;
+}
+
+.sidebar a:hover{
+  background:rgba(255,255,255,0.1);
+  border-left-color:#64b5f6;
+}
+
+.sidebar i{
+  width:30px;
+  font-size:18px;
+  text-align:center;
+  margin-right:15px;
+}
+
+.sidebar.closed span{
+  display:none;
 }
 
 /* MAIN */
-
 .main{
-padding:35px;
+  margin-left:240px;
+  flex:1;
+  width:calc(100% - 240px);
+  transition:0.3s;
+  display:flex;
+  flex-direction:column;
 }
 
-.title{
-text-align:center;
-margin-bottom:30px;
+.main.full{
+  margin-left:70px;
+  width:calc(100% - 70px);
 }
 
-.title h2{
-font-size:26px;
-color:#1b5e20;
+/* HEADER */
+.header{
+  height:65px;
+  background:#ffffff;
+  color:#1e293b;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 30px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+  position:sticky;
+  top:0;
+  z-index:900;
 }
 
-.title p{
-font-size:14px;
-color:#666;
+.header-left{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.menu-btn, .back-btn{
+  font-size:20px;
+  cursor:pointer;
+  color:#0d47a1;
+  background:none;
+  border:none;
+  transition:0.2s;
+}
+
+.menu-btn:hover, .back-btn:hover{
+  color:#1e88e5;
+  transform:scale(1.1);
+}
+
+/* CONTENT */
+.content{
+  padding:40px;
+  flex:1;
+}
+
+.title-section{
+  margin-bottom:30px;
+}
+
+.title-section h2{
+  font-size:28px;
+  color:#0d47a1;
+  font-weight:700;
+  margin-bottom:8px;
 }
 
 /* CARDS */
-
-.cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-gap:20px;
-max-width:900px;
-margin:auto;
+.stat-container {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:25px;
+    margin-bottom:40px;
 }
 
-.card{
-padding:20px 15px;
-border-radius:14px;
-color:#fff;
-text-align:center;
-cursor:pointer;
-transition:.3s;
-box-shadow:0 10px 25px rgba(0,0,0,0.25);
+.financial-card {
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    border:1px solid #f1f5f9;
+    box-shadow:0 4px 15px rgba(0,0,0,0.02);
+    display:flex;
+    align-items:center;
+    gap:20px;
 }
 
-.card:hover{
-transform:translateY(-6px);
+.financial-card i {
+    font-size:35px;
+    color:#10b981;
+    width:70px;
+    height:70px;
+    background:#d1fae5;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
-/* CARD COLORS */
+.fc-danger i { color:#ef4444; background:#fee2e2; }
+.fc-info i { color:#3b82f6; background:#dbeafe; }
 
-.card1{background:linear-gradient(135deg,#42a5f5,#1e88e5);}
-.card2{background:linear-gradient(135deg,#66bb6a,#2e7d32);}
-.card3{background:linear-gradient(135deg,#ffa726,#fb8c00);}
-.card4{background:linear-gradient(135deg,#ab47bc,#8e24aa);}
-.card5{background:linear-gradient(135deg,#ef5350,#c62828);}
+.f-details p { font-size:14px; color:#64748b; font-weight:600; text-transform:uppercase; margin-bottom:5px;}
+.f-details h3 { font-size:26px; color:#1e293b; }
 
-/* ICON */
-
-.icon{
-width:50px;
-height:50px;
-margin:auto;
-margin-bottom:10px;
-background:#fff;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
+/* PASSBOOK TABLE */
+.passbook-section {
+    background:white;
+    border-radius:15px;
+    padding:30px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.02);
+    border:1px solid #f1f5f9;
 }
 
-.icon img{
-width:28px;
+.passbook-section h3 {
+    font-size:20px;
+    color:#0d47a1;
+    margin-bottom:20px;
+    border-bottom:2px solid #f1f5f9;
+    padding-bottom:15px;
+    display:flex;
+    justify-content:space-between;
 }
 
-/* TEXT */
-
-.card h3{
-font-size:16px;
-margin-bottom:4px;
+table {
+    width:100%;
+    border-collapse:collapse;
 }
 
-.card p{
-font-size:12px;
-opacity:0.9;
+th {
+    text-align:left;
+    padding:15px;
+    background:#f8fafc;
+    color:#64748b;
+    font-size:13px;
+    text-transform:uppercase;
 }
+
+td {
+    padding:15px;
+    border-bottom:1px solid #f1f5f9;
+    color:#334155;
+    font-size:14px;
+}
+
+tr:hover { background:#f8fafc; }
+
+/* BENCHMARK ALERT */
+.alert-box {
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:30px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    font-size:15px;
+    border-left:5px solid;
+}
+.alert-good { background:#d1fae5; color:#065f46; border-left-color:#10b981; }
+.alert-average { background:#fffbeb; color:#92400e; border-left-color:#f59e0b; }
+.alert-bad { background:#fee2e2; color:#991b1b; border-left-color:#ef4444; }
+
+/* PROFILE CARD */
+.profile-card {
+    background: linear-gradient(135deg, #0d47a1 0%, #1e88e5 100%);
+    color: white;
+    border-radius: 15px;
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 20px rgba(13, 71, 161, 0.15);
+}
+.profile-info { display: flex; gap: 40px; flex-wrap: wrap; }
+.profile-item { display: flex; flex-direction: column; gap: 5px; }
+.profile-item span { font-size: 11px; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; }
+.profile-item strong { font-size: 16px; font-weight: 500; }
+.profile-icon { font-size: 60px; opacity: 0.15; }
 
 /* FOOTER */
-
 .footer{
-margin-top:50px;
-background:linear-gradient(90deg,#0d47a1,#1565c0,#2e7d32,#66bb6a);
-color:#fff;
-padding:12px;
-text-align:center;
-font-size:14px;
+  background:white;
+  color:#64748b;
+  text-align:center;
+  padding:15px;
+  border-top:1px solid #f1f5f9;
+  font-size:13px;
 }
 
+@media(max-width:768px){
+  .sidebar{ width:0; }
+  .main{ margin-left:0; width:100% !important; }
+}
 </style>
 </head>
-
 <body>
 
-<!-- HEADER -->
-
-<div class="header">
-
-<div class="logo">
-<img src="{% static 'milk.jpg' %}">
-<h1>Dairy Management</h1>
-</div>
-
-<a href="{% url 'logcheck' %}" class="logout">Logout</a>
-
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>Dairy Management</h2>
+  </div>
+  <a href="/farmer_dashboard"><i class="fa fa-home"></i> <span>My Summary</span></a>
+  <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i><span> Logout</span></a>
 </div>
 
 <!-- MAIN -->
+<div class="main" id="main">
 
-<div class="main">
+  <header class="header">
+    <div class="header-left">
+        <i class="fa fa-bars menu-btn" onclick="toggleSidebar()"></i>
+        <h3 style="font-size:20px; font-weight:600;">Welcome, Farmer ID: {{ fid }}</h3>
+    </div>
+    <div style="display:flex; align-items:center;">
+        <span style="font-size:13px; color:#64748b; background:#e2e8f0; padding:5px 12px; border-radius:20px; font-weight:600;">Role: Farmer</span>
+    </div>
+  </header>
 
-<div class="title">
-<h2>Farmer Dashboard</h2>
-<p>Milk records and payment details</p>
+  <main class="content">
+
+    <!-- SEARCH BAR -->
+    <form method="GET" action="/farmer_dashboard" style="margin-bottom: 30px; display: flex; gap: 10px; flex-wrap:wrap; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); border: 1px solid #f1f5f9;">
+        <input type="text" name="fid" placeholder="Enter Farmer ID..." value="{{ request.GET.fid|default:'' }}" style="padding: 12px 15px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; width: 100%; max-width: 250px; font-size: 15px;" required>
+        <input type="password" name="secret" placeholder="Enter Mobile No. or PIN..." style="padding: 12px 15px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; width: 100%; max-width: 250px; font-size: 15px;" required>
+        <button type="submit" style="background:#0d47a1; color:white; border:none; padding:12px 25px; border-radius:8px; cursor:pointer; font-weight:600;"><i class="fa fa-unlock"></i> Unlock Profile</button>
+    </form>
+
+
+    {% if locked_error %}
+    <div class="alert-box alert-bad" style="margin-bottom:30px;">
+        <i class="fa fa-lock fa-lg"></i>
+        <div><strong>Secure Environment:</strong> {{ locked_error }}</div>
+    </div>
+    {% endif %}
+
+    {% if fid %}
+
+    <div class="title-section">
+      <h2>Financial Reconciliation & Passbook</h2>
+      <p style="color:#64748b;">A transparent overview of your collections, quality benchmarks, and net payable earnings.</p>
+    </div>
+
+    <!-- PROFILE CARD -->
+    {% if profile %}
+    <div class="profile-card">
+        <div class="profile-info">
+            <div class="profile-item">
+                <span>Farmer ID</span>
+                <strong>#{{ profile.farmer_id }}</strong>
+            </div>
+            <div class="profile-item">
+                <span>Full Name</span>
+                <strong>{{ profile.name }}</strong>
+            </div>
+            <div class="profile-item">
+                <span>Village</span>
+                <strong>{{ profile.village }}</strong>
+            </div>
+            <div class="profile-item">
+                <span>Phone Number</span>
+                <strong>{{ profile.mobile|default:"Not Provided" }}</strong>
+            </div>
+            <div class="profile-item">
+                <span>Bank Account</span>
+                <strong>{{ profile.bank_account|default:"Awaiting Update" }}</strong>
+            </div>
+        </div>
+        <div class="profile-icon">
+            <i class="fa fa-id-card"></i>
+        </div>
+    </div>
+    {% else %}
+    <div class="profile-card" style="background: linear-gradient(135deg, #475569 0%, #64748b 100%);">
+        <div class="profile-info">
+            <div class="profile-item">
+                <span>Farmer ID</span>
+                <strong>#{{ fid }}</strong>
+            </div>
+            <div class="profile-item">
+                <span>Profile Status</span>
+                <strong>Basic profile found. Complete your registration for full benefits.</strong>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Benchmark Alert -->
+    {% if performance == 'Excellent' %}
+        <div class="alert-box alert-good">
+            <i class="fa fa-star fa-lg"></i>
+            <div><strong>Excellent Quality:</strong> Your average FAT is {{ my_avg_fat }}% (Center Average: {{ center_avg_fat }}%). Keep it up!</div>
+        </div>
+    {% elif performance == 'Below Average' %}
+        <div class="alert-box alert-bad">
+            <i class="fa fa-exclamation-triangle fa-lg"></i>
+            <div><strong>Quality Notice:</strong> Your average FAT ({{ my_avg_fat }}%) is below the center average ({{ center_avg_fat }}%). Improving feed quality may help.</div>
+        </div>
+    {% else %}
+        <div class="alert-box alert-average">
+            <i class="fa fa-info-circle fa-lg"></i>
+            <div><strong>Stable Quality:</strong> Your milk quality matches the local standard. Your FAT is {{ my_avg_fat }}%.</div>
+        </div>
+    {% endif %}
+
+    <!-- FINANCES -->
+    <div class="stat-container">
+        <div class="financial-card">
+            <i class="fa fa-wallet"></i>
+            <div class="f-details">
+                <p>Gross Earnings</p>
+                <h3>₹{{ total_gross }}</h3>
+            </div>
+        </div>
+        <div class="financial-card fc-danger">
+            <i class="fa fa-hand-holding-dollar"></i>
+            <div class="f-details">
+                <p>Advances Taken</p>
+                <h3>₹{{ total_advances }}</h3>
+            </div>
+        </div>
+        <div class="financial-card fc-info">
+            <i class="fa fa-money-bill-transfer"></i>
+            <div class="f-details">
+                <p>Net Payable</p>
+                <h3 style="color:#0d47a1;">₹{{ net_payable }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- RECENT PASSBOOK -->
+    <div class="passbook-section">
+        <h3><i class="fa fa-book"></i> Recent Digital Passbook <button class="btn-print" onclick="window.print()" style="float:right; background:#0d47a1; color:white; border:none; padding:8px 15px; border-radius:5px; cursor:pointer; font-size:12px;"><i class="fa fa-download"></i> Download Statement</button></h3>
+        
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Session</th>
+                        <th>Type</th>
+                        <th>Qty (L)</th>
+                        <th>Fat %</th>
+                        <th>Rate (₹)</th>
+                        <th style="text-align:right;">Total (₹)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in recent_entries %}
+                    <tr>
+                        <td>{{ r.date|date:"d M Y" }}</td>
+                        <td><span style="background:#f1f5f9; padding:3px 8px; border-radius:10px; font-size:12px;">{{ r.session }}</span></td>
+                        <td>{{ r.milk_type|default:"Cow" }}</td>
+                        <td style="font-weight:600;">{{ r.milkqty }}</td>
+                        <td>{{ r.fat }}%</td>
+                        <td>₹{{ r.rate }}</td>
+                        <td style="text-align:right; font-weight:700; color:#1e293b;">₹{{ r.total }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" style="text-align:center; padding:40px; color:#94a3b8;">No recent records found in your passbook.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- LIVE MILK RATES -->
+    <div class="passbook-section" style="margin-top: 30px;">
+        <h3><i class="fa fa-chart-line"></i> Live Full Rate Chart </h3>
+        <p style="color:#64748b; font-size:14px; margin-bottom:15px;">Today's active pricing models based on quality multipliers set by the center manager.</p>
+        <div style="display:flex; gap:20px; flex-wrap:wrap;">
+            <!-- COW RATE CHART -->
+            <div style="flex:1; min-width:250px; background:#f8fafc; padding:20px; border-radius:10px; border:1px solid #e2e8f0;">
+                <h4 style="color:#0d47a1; margin-bottom:15px; font-size:16px;"><i class="fa fa-cow"></i> Cow Milk Rates</h4>
+                <div style="max-height: 250px; overflow-y: auto; border:1px solid #cbd5e1; border-radius: 8px;">
+                    <table style="margin-top: 0;">
+                        <thead style="position: sticky; top: 0;">
+                            <tr>
+                                <th style="padding: 10px; font-size: 11px;">FAT %</th>
+                                <th style="padding: 10px; font-size: 11px;">Rate (₹/L)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for c in cow_chart %}
+                            <tr>
+                                <td style="padding: 10px; font-weight: 600;">{{ c.fat|floatformat:1 }}%</td>
+                                <td style="padding: 10px; color:#10b981; font-weight: 700;">₹{{ c.rate|floatformat:2 }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="2" style="padding: 15px; text-align: center;">No rates configured</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- BUFFALO RATE CHART -->
+            <div style="flex:1; min-width:250px; background:#f8fafc; padding:20px; border-radius:10px; border:1px solid #e2e8f0;">
+                <h4 style="color:#0d47a1; margin-bottom:15px; font-size:16px;">🐃 Buffalo Milk Rates</h4>
+                <div style="max-height: 250px; overflow-y: auto; border:1px solid #cbd5e1; border-radius: 8px;">
+                    <table style="margin-top: 0;">
+                        <thead style="position: sticky; top: 0;">
+                            <tr>
+                                <th style="padding: 10px; font-size: 11px;">FAT %</th>
+                                <th style="padding: 10px; font-size: 11px;">Rate (₹/L)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for b in buffalo_chart %}
+                            <tr>
+                                <td style="padding: 10px; font-weight: 600;">{{ b.fat|floatformat:1 }}%</td>
+                                <td style="padding: 10px; color:#10b981; font-weight: 700;">₹{{ b.rate|floatformat:2 }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="2" style="padding: 15px; text-align: center;">No rates configured</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    © 2026 Dairy Management System | Transparent Farmer Portal
+  </footer>
+
 </div>
 
-<!-- CARDS -->
-
-<div class="cards">
-
-<div class="card card1" onclick="location.href='showmilktest'">
-<div class="icon"><img src="{% static 'milk.png' %}"></div>
-<h3>Milk Collection</h3>
-<p>View milk history</p>
-</div>
-
-<div class="card card2" onclick="location.href='showmilktest'">
-<div class="icon"><img src="{% static 'milktest.jpg' %}"></div>
-<h3>Milk Test</h3>
-<p>Fat & quality</p>
-</div>
-
-<div class="card card3" onclick="location.href='payments'">
-<div class="icon"><img src="{% static 'payment.png' %}"></div>
-<h3>Payments</h3>
-<p>View earnings</p>
-</div>
-
-<div class="card card4" onclick="location.href='ratechart'">
-<div class="icon"><img src="{% static 'rate.png' %}"></div>
-<h3>Rate Chart</h3>
-<p>Milk price</p>
-</div>
-
-<div class="card card5" onclick="location.href='profile'">
-<div class="icon"><img src="{% static 'profile.png' %}"></div>
-<h3>Profile</h3>
-<p>Your details</p>
-</div>
-
-</div>
-
-</div>
-
-<!-- FOOTER -->
-
-<div class="footer">
-© 2026 Dairy Management System | Farmer Dashboard
-</div>
+<script>
+function toggleSidebar(){
+  document.getElementById("sidebar").classList.toggle("closed");
+  document.getElementById("main").classList.toggle("full");
+}
+</script>
 
 </body>
 </html>

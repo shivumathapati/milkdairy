@@ -1,256 +1,324 @@
 <!DOCTYPE html>
-{% load static %}
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Dairy Management System | Area Details</title>
+<meta charset="UTF-8">
+<title>Farmer Details | Dairy Management</title>
 
-    <style>
-        /* ================= RESET ================= */
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family:"Segoe UI", Arial, sans-serif;
-        }
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-        /* ================= BODY ================= */
-        body{
-            background:
-                linear-gradient(rgba(240,248,245,0.92), rgba(240,248,245,0.92)),
-                url("{% static 'dairy.jpg' %}");
-            background-size:cover;
-            background-position:center;
-            background-repeat:no-repeat;
-            background-attachment:fixed;
-            min-height:100vh;
-            color:#2c3e50;
-        }
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
 
-        /* ================= HEADER ================= */
-        header{
-            position:fixed;
-            top:0;
-            width:100%;
-            height:78px;
-            padding:0 50px;
+body{
+  background:#f4f6f9;
+  min-height:100vh;
+  display:flex;
+}
 
-            /* New premium dairy gradient */
-            background:linear-gradient(135deg,
-                #0d47a1,
-                #1565c0,
-                #2e7d32,
-                #66bb6a
-            );
+/* SIDEBAR */
+.sidebar{
+  width:240px;
+  background:#0d47a1;
+  color:white;
+  height:100vh;
+  position:fixed;
+  left:0;
+  top:0;
+  transition:0.3s;
+  overflow-x:hidden;
+  z-index:1000;
+  box-shadow:2px 0 10px rgba(0,0,0,0.1);
+}
 
-            display:flex;
-            align-items:center;
-            justify-content:space-between;
-            z-index:1000;
+.sidebar.closed{
+  width:70px;
+}
 
-            box-shadow:
-                0 14px 30px rgba(0,0,0,0.4),
-                inset 0 -1px 0 rgba(255,255,255,0.25);
-        }
+.sidebar-header{
+  padding:25px 20px;
+  text-align:center;
+  background:#0a3d8d;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
 
-        /* ================= LOGO ================= */
-        .logo{
-            display:flex;
-            align-items:center;
-            gap:14px;
-            color:#ffffff;
-        }
+.sidebar-header h2{
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:0.5px;
+  white-space:nowrap;
+}
 
-        .logo img{
-            width:46px;
-            height:46px;
-            border-radius:50%;
-            background:#ffffff;
-            padding:6px;
-            box-shadow:0 6px 14px rgba(0,0,0,.35);
-        }
+.sidebar.closed .sidebar-header h2{
+  display:none;
+}
 
-        .logo span{
-            font-size:23px;
-            font-weight:800;
-            letter-spacing:1px;
-        }
+.sidebar a{
+  display:flex;
+  align-items:center;
+  padding:15px 25px;
+  color:white;
+  text-decoration:none;
+  transition:0.2s;
+  border-left:4px solid transparent;
+  white-space:nowrap;
+}
 
-        .logo span small{
-            display:block;
-            font-size:11px;
-            font-weight:500;
-            opacity:0.9;
-            letter-spacing:0.5px;
-        }
+.sidebar a:hover{
+  background:rgba(255,255,255,0.1);
+  border-left-color:#64b5f6;
+}
 
-        /* ================= CONTAINER ================= */
-        .container{
-            width:85%;
-            margin:125px auto 40px;
-            padding:32px;
+.sidebar i{
+  width:30px;
+  font-size:18px;
+  text-align:center;
+  margin-right:15px;
+}
 
-            background:rgba(255,255,255,0.88);
-            backdrop-filter:blur(12px);
-            border-radius:16px;
+.sidebar.closed span{
+  display:none;
+}
 
-            box-shadow:
-                0 18px 40px rgba(0,0,0,0.2),
-                inset 0 0 0 1px rgba(255,255,255,0.7);
-        }
+/* MAIN */
+.main{
+  margin-left:240px;
+  flex:1;
+  width:calc(100% - 240px);
+  transition:0.3s;
+  display:flex;
+  flex-direction:column;
+}
 
-        /* ================= TITLE ================= */
-        h2{
-            text-align:center;
-            font-size:27px;
-            margin-bottom:28px;
-            color:#1b5e20;
-            position:relative;
-        }
+.main.full{
+  margin-left:70px;
+  width:calc(100% - 70px);
+}
 
-        h2::after{
-            content:"";
-            width:95px;
-            height:4px;
-            background:linear-gradient(to right,#42a5f5,#66bb6a);
-            display:block;
-            margin:12px auto 0;
-            border-radius:3px;
-        }
+/* HEADER */
+.header{
+  height:65px;
+  background:#ffffff;
+  color:#1e293b;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 30px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+  position:sticky;
+  top:0;
+  z-index:900;
+}
 
-        /* ================= TABLE ================= */
-        table{
-            width:100%;
-            border-collapse:separate;
-            border-spacing:0;
-            border-radius:14px;
-            overflow:hidden;
-            box-shadow:0 12px 28px rgba(0,0,0,.15);
-        }
+.header-left{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
 
-        tr:first-child{
-            background:linear-gradient(135deg,#0d47a1,#2e7d32);
-            color:#ffffff;
-            font-weight:600;
-        }
+.menu-btn, .back-btn{
+  font-size:20px;
+  cursor:pointer;
+  color:#0d47a1;
+  background:none;
+  border:none;
+  transition:0.2s;
+}
 
-        td{
-            padding:15px 12px;
-            text-align:center;
-            font-size:14.5px;
-        }
+.menu-btn:hover, .back-btn:hover{
+  color:#1e88e5;
+  transform:scale(1.1);
+}
 
-        tr:not(:first-child){
-            background:#ffffff;
-            transition:all .3s ease;
-        }
+/* CONTENT */
+.content{
+  padding:40px;
+  flex:1;
+}
 
-        tr:not(:first-child):hover{
-            background:#e3f2fd;
-            transform:scale(1.01);
-        }
+/* TABLE CARD */
+.table-container {
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.05);
+    border:1px solid #f1f5f9;
+}
 
-        tr:nth-child(even):not(:first-child){
-            background:#f5fbf7;
-        }
+.table-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+    padding-bottom:15px;
+    border-bottom:2px solid #f1f5f9;
+}
 
-        /* ================= DELETE BUTTON ================= */
-        table a{
-            padding:7px 16px;
-            background:linear-gradient(135deg,#ef5350,#c62828);
-            color:#ffffff;
-            border-radius:22px;
-            font-size:13px;
-            font-weight:600;
-            text-decoration:none;
-            box-shadow:0 4px 12px rgba(0,0,0,.3);
-            transition:all .3s ease;
-        }
+.table-header h2 {
+    color:#0d47a1;
+    font-weight:700;
+}
 
-        table a:hover{
-            background:linear-gradient(135deg,#b71c1c,#7f0000);
-            transform:translateY(-2px);
-        }
+table {
+    width:100%;
+    border-collapse:collapse;
+}
 
-        /* ================= FOOTER ================= */
-        .footer{
-            margin-top:28px;
-            text-align:center;
-            font-size:14px;
-            color:#455a64;
-            font-weight:500;
-        }
+th {
+    background:#f8fafc;
+    color:#64748b;
+    padding:15px;
+    text-align:left;
+    font-size:13px;
+    font-weight:600;
+    text-transform:uppercase;
+    border-bottom:2px solid #e2e8f0;
+}
 
-        .footer span{
-            color:#1b5e20;
-            font-weight:700;
-        }
+td {
+    padding:15px;
+    border-bottom:1px solid #f1f5f9;
+    color:#334155;
+    font-size:14.5px;
+}
 
-        /* ================= RESPONSIVE ================= */
-        @media(max-width:768px){
-            .container{
-                width:95%;
-                padding:22px;
-            }
+tr:hover {
+    background-color:#f8fafc;
+}
 
-            header{
-                padding:0 20px;
-            }
+.btn-delete {
+    padding:7px 15px;
+    background:#ef4444;
+    color:white;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+    text-decoration:none;
+    transition:0.3s;
+}
 
-            .logo span{
-                font-size:18px;
-            }
-        }
-    </style>
+.btn-delete:hover {
+    background:#dc2626;
+}
+
+/* FOOTER */
+.footer{
+  background:white;
+  color:#64748b;
+  text-align:center;
+  padding:15px;
+  border-top:1px solid #f1f5f9;
+  font-size:13px;
+}
+
+@media(max-width:768px){
+  .sidebar{ width:0; }
+  .main{ margin-left:0; width:100%; }
+}
+</style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">
-        <!-- New logo image -->
-        <img src="{% static 'logo.jpg' %}" alt="Milk Logo">
-        <span>🐄 Dairy Management System
-            <small>Fresh Milk • Smart Collection</small>
-        </span>
-    </div>
-</header>
-
-<div class="container">
-    <h2>Farmer Details</h2>
-
-    <table>
-        <tr>
-            <td>Farmer Id</td>
-            <td>Name</td>
-            <td>Address</td>
-            <td>Village</td>
-            <td>Phone</td>
-            <td>Bank Account</td>
-            <td>Membership Id</td>
-             <td>Delete</td>
-        </tr>
-
-        {% for i in userdict %}
-        <tr>
-            <td>{{ i.farmerid }}</td>
-            <td>{{ i.name }}</td>
-            <td>{{ i.address }}</td>
-            <td>{{ i.village }}</td>
-            <td>{{i.phone}}</td>
-            <td>{{i.backaccount}}</td>
-            <td>{{i.membershipid}}</td>
-            <td>
-                <a href="{% url 'deletefarmerdetails' i.id %}">Delete</a>
-            </td>
-        </tr>
-        {% endfor %}
-    </table>
-
-    <div class="footer">
-        © 2026 <span>Dairy Management System</span> | Quality Milk, Trusted Network
-    </div>
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>Dairy Management</h2>
+  </div>
+    {% if request.session.utype == "manager" %}
+    <a href="/manager_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
+    <a href="/insertfarmer"><i class="fa fa-user-plus"></i><span> Farmer Registration</span></a>
+    <a href="/insertmilktest/"><i class="fa fa-plus-circle"></i> <span>Milk Entry</span></a>
+    <a href="/showwmilk"><i class="fa fa-list-check"></i><span> Collection History</span></a>
+    <a href="/advance_loan"><i class="fa fa-hand-holding-dollar"></i><span> Advances</span></a>
+    <a href="/reports/"><i class="fa fa-file-invoice"></i><span> Reports</span></a>
+    <a href="/payment_page"><i class="fa fa-money-bill-wave"></i><span> Payments</span></a>
+    <a href="/rate_settings"><i class="fa fa-gears"></i><span> Rate Settings</span></a>
+    {% else %}
+    <a href="/operator_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
+    <a href="/insertmilktest/"><i class="fa fa-plus-circle"></i> <span>Milk Entry</span></a>
+    <a href="/showwmilk"><i class="fa fa-list-check"></i><span> Collection History</span></a>
+    <a href="/reports/"><i class="fa fa-file-invoice"></i><span> Reports</span></a>
+    {% endif %}
+    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
 </div>
+
+<!-- MAIN -->
+<div class="main" id="main">
+
+  <header class="header">
+    <div class="header-left">
+        <i class="fa fa-bars menu-btn" onclick="toggleSidebar()"></i>
+        <button onclick="history.back()" class="back-btn" title="Go Back">
+            <i class="fa fa-arrow-left"></i>
+        </button>
+        <h3 style="font-size:20px; font-weight:600;">Farmer Records</h3>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <div class="table-container">
+        <div class="table-header">
+            <h2>Registered Farmer Details</h2>
+        </div>
+
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Address</th>
+                        <th>Village</th>
+                        <th>Phone</th>
+                        <th>A/C No.</th>
+                        <th>ID Proof</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in data %}
+                    <tr>
+                        <td style="font-weight:600;">{{ i.farmerid }}</td>
+                        <td style="color:#0d47a1; font-weight:600;">{{ i.name }}</td>
+                        <td>{{ i.address }}</td>
+                        <td>{{ i.village }}</td>
+                        <td>{{ i.phone }}</td>
+                        <td>{{ i.backaccount }}</td>
+                        <td>{{ i.membershipid }}</td>
+                        <td>
+                            <a href="{% url 'deletefarmerdetails' i.id %}" class="btn-delete" onclick="return confirm('Confirm deletion?')"><i class="fa fa-trash"></i> Delete</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" style="padding:40px; text-align:center; color:#94a3b8;">No farmers registered yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    © 2026 Dairy Management System | Quality Standards & Support
+  </footer>
+
+</div>
+
+<script>
+function toggleSidebar(){
+  document.getElementById("sidebar").classList.toggle("closed");
+  document.getElementById("main").classList.toggle("full");
+}
+</script>
 
 </body>
 </html>

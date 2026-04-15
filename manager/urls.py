@@ -65,6 +65,7 @@ urlpatterns = [
 
 
     path('operator_dashboard', views.operator_dashboard, name='operator_dashboard'),
+    path('farmer_dashboard', views.farmer_dashboard, name='farmer_dashboard'),
 
 
     path('rate_settings/', views.rate_settings_view, name='rate_settings'),
@@ -75,8 +76,8 @@ urlpatterns = [
     path('insert_advance/', views.insert_advance, name='insert_advance'),
     path('manager_dashboard', views.manager_dashboard, name='manager_dashboard'),
     path('get_report_data/', views.get_report_data),
-    path('edit_advance/<int:pk>/', views.edit_advance, name='edit_advance'),
     path('delete_advance/<int:pk>/', views.delete_advance, name='delete_advance'),
+    path('delete_farmer/<str:fid>', views.delete_farmer, name='delete_farmer'),
     ]
 
 

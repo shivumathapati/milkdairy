@@ -95,6 +95,7 @@ class milktest(models.Model):
     snf = models.FloatField(null=True, blank=True)
     rate = models.FloatField()
     total = models.FloatField()
+    is_edited = models.BooleanField(default=False)
 
     def __str__(self):
         return f"{self.date} - {self.farmerid} - {self.name}"

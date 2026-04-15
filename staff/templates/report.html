@@ -1,190 +1,427 @@
 <!DOCTYPE html>
-{% load static %}
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Milk Collection Reports | Dairy Management</title>
+<title>Reports | Dairy Management</title>
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 <style>
-    :root {
-        --primary: #0d47a1;
-        --secondary: #1565c0;
-        --accent: #42a5f5;
-        --bg: #eef2f7;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", sans-serif; }
-    body { background: var(--bg); display: flex; min-height: 100vh; }
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
 
-    /* SIDEBAR (Unified with rest of app) */
-    .sidebar { width: 200px; background: var(--primary); color: white; position: fixed; height: 100vh; padding-top: 65px; }
-    .sidebar-title { text-align: center; font-size: 20px; font-weight: bold; margin-bottom: 30px; }
-    .sidebar a { display: flex; align-items: center; padding: 15px 20px; color: white; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
-    .sidebar a:hover { background: rgba(255,255,255,0.1); }
-    .sidebar i { width: 30px; }
+body{
+  background:#f4f6f9;
+  min-height:100vh;
+  display:flex;
+}
 
-    /* MAIN CONTENT */
-    .main { margin-left: 200px; width: calc(100% - 200px); display: flex; flex-direction: column; }
-    .header { background: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-    .header h1 { color: var(--primary); font-size: 24px; }
+/* SIDEBAR */
+.sidebar{
+  width:240px;
+  background:#0d47a1;
+  color:white;
+  height:100vh;
+  position:fixed;
+  left:0;
+  top:0;
+  transition:0.3s;
+  overflow-x:hidden;
+  z-index:1000;
+  box-shadow:2px 0 10px rgba(0,0,0,0.1);
+}
 
-    .content { padding: 30px; flex: 1; }
-    
-    /* REPORT NAV CARDS */
-    .report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px; }
-    .report-card { background: white; padding: 25px; border-radius: 12px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); cursor: pointer; transition: 0.3s; border: 2px solid transparent; }
-    .report-card:hover { transform: translateY(-5px); border-color: var(--accent); }
-    .report-card.active { border-color: var(--primary); background: #f0f7ff; }
-    .report-card i { font-size: 32px; color: var(--primary); margin-bottom: 15px; }
-    .report-card h3 { font-size: 16px; color: #333; margin-bottom: 8px; }
-    .report-card p { font-size: 13px; color: #666; line-height: 1.4; }
+.sidebar.closed{
+  width:70px;
+}
 
-    /* FILTERS AREA */
-    .filter-box { background: white; padding: 25px; border-radius: 12px; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-    .filter-grid { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; }
-    .filter-item { display: flex; flex-direction: column; gap: 8px; }
-    .filter-item label { font-size: 13px; font-weight: 600; color: #555; }
-    input, select { padding: 10px 15px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; outline: none; }
-    .btn-generate { background: var(--primary); color: white; padding: 11px 25px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
-    .btn-generate:hover { background: var(--secondary); }
+.sidebar-header{
+  padding:25px 20px;
+  text-align:center;
+  background:#0a3d8d;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
 
-    /* DATA DISPLAY */
-    .display-box { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    th { text-align: left; background: #f8f9fa; color: #555; padding: 15px; font-size: 14px; border-bottom: 2px solid #eee; }
-    td { padding: 15px; font-size: 14px; border-bottom: 1px solid #eee; color: #333; }
-    tr:hover { background: #fcfcfc; }
+.sidebar-header h2{
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:0.5px;
+  white-space:nowrap;
+}
 
-    .summary-stats { display: flex; gap: 40px; margin-top: 25px; padding-top: 20px; border-top: 2px dashed #eee; }
-    .stat { display: flex; flex-direction: column; }
-    .stat-label { font-size: 13px; color: #666; margin-bottom: 5px; }
-    .stat-value { font-size: 20px; font-weight: bold; color: var(--primary); }
+.sidebar.closed .sidebar-header h2{
+  display:none;
+}
 
-    .print-bar { display: flex; justify-content: flex-end; margin-top: 20px; }
-    .btn-print { background: #455a64; color: white; padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.sidebar a{
+  display:flex;
+  align-items:center;
+  padding:15px 25px;
+  color:white;
+  text-decoration:none;
+  transition:0.2s;
+  border-left:4px solid transparent;
+  white-space:nowrap;
+}
+
+.sidebar a:hover{
+  background:rgba(255,255,255,0.1);
+  border-left-color:#64b5f6;
+}
+
+.sidebar i{
+  width:30px;
+  font-size:18px;
+  text-align:center;
+  margin-right:15px;
+}
+
+.sidebar.closed span{
+  display:none;
+}
+
+/* MAIN */
+.main{
+  margin-left:240px;
+  flex:1;
+  width:calc(100% - 240px);
+  transition:0.3s;
+  display:flex;
+  flex-direction:column;
+}
+
+.main.full{
+  margin-left:70px;
+  width:calc(100% - 70px);
+}
+
+/* HEADER */
+.header{
+  height:65px;
+  background:#ffffff;
+  color:#1e293b;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 30px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+  position:sticky;
+  top:0;
+  z-index:900;
+}
+
+.header-left{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.menu-btn, .back-btn{
+  font-size:20px;
+  cursor:pointer;
+  color:#0d47a1;
+  background:none;
+  border:none;
+  transition:0.2s;
+}
+
+.menu-btn:hover, .back-btn:hover{
+  color:#1e88e5;
+  transform:scale(1.1);
+}
+
+/* CONTENT */
+.content{
+  padding:40px;
+  flex:1;
+}
+
+/* REPORT NAV */
+.report-grid { 
+    display:grid; 
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); 
+    gap:25px; 
+    margin-bottom:40px; 
+}
+
+.report-card { 
+    background:white; 
+    padding:30px; 
+    border-radius:15px; 
+    text-align:center; 
+    box-shadow:0 4px 20px rgba(0,0,0,0.05); 
+    cursor:pointer; 
+    transition:0.3s; 
+    border:2px solid transparent;
+    border:1px solid #f1f5f9;
+}
+
+.report-card:hover { transform:translateY(-8px); border-color:#0d47a1; box-shadow:0 12px 30px rgba(0,0,0,0.08);}
+.report-card.active { border-color:#0d47a1; background:#f0f7ff; }
+
+.report-card i { 
+    font-size:35px; 
+    color:#0d47a1; 
+    margin-bottom:20px; 
+    background:#e3f2fd; 
+    width:70px; 
+    height:70px; 
+    line-height:70px; 
+    border-radius:50%;
+}
+
+.report-card h3 { font-size:18px; color:#1e293b; margin-bottom:10px; font-weight:600;}
+.report-card p { font-size:14px; color:#64748b; line-height:1.5; }
+
+/* FILTERS AREA */
+.filter-box { 
+    background:white; 
+    padding:35px; 
+    border-radius:15px; 
+    margin-bottom:30px; 
+    box-shadow:0 4px 20px rgba(0,0,0,0.05);
+    border:1px solid #f1f5f9;
+}
+
+.filter-grid { display:flex; gap:25px; align-items:flex-end; flex-wrap:wrap; }
+
+.filter-item { display:flex; flex-direction:column; gap:8px; }
+.filter-item label { font-size:13px; font-weight:600; color:#334155; }
+
+input, select { 
+    padding:12px 15px; 
+    border:1px solid #cbd5e1; 
+    border-radius:8px; 
+    font-size:15px; 
+    outline:none; 
+    transition:0.2s;
+}
+
+input:focus, select:focus { border-color:#3b82f6; box-shadow:0 0 0 3px rgba(59,130,246,0.1); }
+
+.btn-generate { 
+    background:#10b981; 
+    color:white; 
+    padding:13px 30px; 
+    border:none; 
+    border-radius:8px; 
+    cursor:pointer; 
+    font-weight:600; 
+    font-size:15px;
+    transition:0.3s;
+}
+
+.btn-generate:hover { background:#059669; transform:translateY(-2px); }
+
+/* DISPLAY AREA */
+.display-box { 
+    background:white; 
+    padding:35px; 
+    border-radius:15px; 
+    box-shadow:0 10px 40px rgba(0,0,0,0.05); 
+    border:1px solid #f1f5f9;
+}
+
+table { width:100%; border-collapse:collapse; margin-top:20px; }
+th { text-align:left; background:#f8fafc; color:#64748b; padding:15px; font-size:13px; font-weight:600; text-transform:uppercase; border-bottom:2px solid #e2e8f0; }
+td { padding:15px; font-size:14px; border-bottom:1px solid #f1f5f9; color:#334155; }
+tr:hover { background:#f8fafc; }
+
+.summary-stats { display:flex; gap:50px; margin-top:35px; padding-top:25px; border-top:2px dashed #e2e8f0; }
+.stat { display:flex; flex-direction:column; }
+.stat-label { font-size:13px; color:#64748b; margin-bottom:5px; font-weight:600;}
+.stat-value { font-size:24px; font-weight:700; color:#0d47a1; }
+
+.print-bar { display:flex; justify-content:flex-end; margin-top:30px; }
+.btn-print { 
+    background:#475569; 
+    color:white; 
+    padding:12px 25px; 
+    border:none; 
+    border-radius:8px; 
+    cursor:pointer; 
+    display:flex; 
+    align-items:center; 
+    gap:10px; 
+    font-weight:600;
+    transition:0.3s;
+}
+.btn-print:hover { background:#1e293b; }
+
+/* FOOTER */
+.footer{
+  background:white;
+  color:#64748b;
+  text-align:center;
+  padding:15px;
+  border-top:1px solid #f1f5f9;
+  font-size:13px;
+}
+
+@media(max-width:768px){
+  .sidebar{ width:0; }
+  .main{ margin-left:0; width:100% !important; }
+}
+
+@media print {
+    body * { visibility: hidden; }
+    #resultArea, #resultArea * { visibility: visible; }
+    #resultArea { position: absolute; left: 0; top: 0; width: 100%; border: none; box-shadow: none; padding: 0; }
+    .btn-print, .header, .sidebar, .sidebar-header, footer, .report-grid, .filter-box, #chartArea { display: none !important; }
+    table { width: 100%; border: 1px solid #000; border-collapse: collapse; }
+    th, td { border: 1px solid #000 !important; padding: 8px !important; color: black !important; }
+    .summary-stats { border-top: 1px solid #000; margin-top: 20px; }
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </style>
 </head>
 <body>
 
-<div class="sidebar">
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>Dairy Management</h2>
+  </div>
     {% if request.session.utype == "manager" %}
-    <div class="sidebar-title">Dairy Manager</div>
     <a href="/manager_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
-    <a href="/insertfarmer"><i class="fa fa-user-plus"></i><span> Generate Farmer ID</span></a>
-    <a href="/insertmilktest/"><i class="fa fa-plus"></i> <span>Milik Entry</span></a>
-    <a href="/showwmilk"><i class="fa fa-flask"></i> <span>Data Collection</span></a>
-    <a href="/reports/"><i class="fa fa-file"></i> <span>Reports</span></a>
-    <a href="/advance_loan"><i class="fa fa-hand-holding-dollar"></i> <span>Advances</span></a>
-    <a href="/payment_page"><i class="fa fa-money-bill"></i><span> Payments</span></a>
-    <a href="/rate_settings"><i class="fa fa-chart-line"></i><span> Rate Settings</span></a>
-    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
+    <a href="/insertfarmer"><i class="fa fa-user-plus"></i><span> Farmer Registration</span></a>
+    <a href="/insertmilktest/"><i class="fa fa-plus-circle"></i> <span>Milk Entry</span></a>
+    <a href="/showwmilk"><i class="fa fa-list-check"></i><span> Collection History</span></a>
+    <a href="/advance_loan"><i class="fa fa-hand-holding-dollar"></i><span> Advances</span></a>
+    <a href="/reports/"><i class="fa fa-file-invoice"></i><span> Reports</span></a>
+    <a href="/payment_page"><i class="fa fa-money-bill-wave"></i><span> Payments</span></a>
+    <a href="/rate_settings"><i class="fa fa-gears"></i><span> Rate Settings</span></a>
     {% else %}
-    <div class="sidebar-title">Dairy Operator</div>
     <a href="/operator_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
-    <a href="/insertmilktest/"><i class="fa fa-plus"></i> <span>Milik Entry</span></a>
-    <a href="/showwmilk"><i class="fa fa-flask"></i> <span>Data Collection</span></a>
-    <a href="/reports/"><i class="fa fa-file"></i> <span>Reports</span></a>
-    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
+    <a href="/insertmilktest/"><i class="fa fa-plus-circle"></i> <span>Milk Entry</span></a>
+    <a href="/showwmilk"><i class="fa fa-list-check"></i><span> Collection History</span></a>
+    <a href="/reports/"><i class="fa fa-file-invoice"></i><span> Reports</span></a>
     {% endif %}
+    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
 </div>
 
-<div class="main">
-    <div class="header">
-        <h1><i class="fa fa-chart-bar"></i> Report Dashboard</h1>
-        <div class="user-info">
-            {% if request.session.utype == "manager" %}Manager{% else %}Operator{% endif %}: 
-            {{ request.session.username }}
-        </div>
-    </div>
+<div class="main" id="main">
+  
+    <header class="header">
+      <div class="header-left">
+          <i class="fa fa-bars menu-btn" onclick="toggleSidebar()"></i>
+          <button onclick="history.back()" class="back-btn" title="Go Back">
+              <i class="fa fa-arrow-left"></i>
+          </button>
+          <h3 style="font-size:20px; font-weight:600;">Analytical Reports</h3>
+      </div>
+    </header>
 
     <div class="content">
-        <!-- 4 MAIN REPORT TYPES -->
         <div class="report-grid">
             <div class="report-card" onclick="selectReport('daily')">
                 <i class="fa fa-calendar-day"></i>
                 <h3>Daily Summary</h3>
-                <p>Morning vs Evening overview for a specific date.</p>
+                <p>Morning vs Evening overview for a specific date range.</p>
             </div>
             <div class="report-card" onclick="selectReport('farmer')">
                 <i class="fa fa-user-tag"></i>
                 <h3>Farmer-wise</h3>
                 <p>Detailed collection history for specific farmers.</p>
             </div>
-            <div class="report-card" onclick="selectReport('type')">
-                <i class="fa fa-cow"></i>
-                <h3>Type Comparison</h3>
-                <p>Cow vs Buffalo milk ratio and metrics.</p>
-            </div>
-            <div class="report-card" onclick="selectReport('trends')">
-                <i class="fa fa-chart-line"></i>
-                <h3>Session Trends</h3>
-                <p>Analyze performance across collection sessions.</p>
+            <div class="report-card" onclick="selectReport('leaderboard')">
+                <i class="fa fa-trophy"></i>
+                <h3>Leaderboard</h3>
+                <p>Identify Top 10 High-Performing Farmers.</p>
             </div>
         </div>
 
-        <!-- FILTER FORM -->
         <div class="filter-box" id="filterArea" style="display:none;">
             <form id="reportForm">
+                {% csrf_token %}
                 <input type="hidden" name="type" id="reportType">
                 <div class="filter-grid">
                     <div class="filter-item">
                         <label>Start Date</label>
-                        <input type="date" name="start_date" required>
+                        <input type="date" name="start_date" id="start_date" required>
                     </div>
                     <div class="filter-item" id="endDateItem">
                         <label>End Date</label>
-                        <input type="date" name="end_date">
+                        <input type="date" name="end_date" id="end_date">
                     </div>
                     <div class="filter-item" id="farmerItem" style="display:none;">
                         <label>Farmer ID</label>
-                        <input type="text" name="farmer_id" placeholder="Ex: 101">
+                        <input type="text" name="farmer_id" id="farmer_id" placeholder="Ex: 101">
                     </div>
-                    <button type="submit" class="btn-generate">Generate Report</button>
+                    <div class="filter-item">
+                        <label>Milk Type</label>
+                        <select name="milk_type" id="milk_type">
+                            <option value="Both">Both Cow & Buffalo</option>
+                            <option value="Cow">Cow Only</option>
+                            <option value="Buffalo">Buffalo Only</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <button type="submit" class="btn-generate">
+                            <i class="fa fa-sync"></i> Generate Report
+                        </button>
+                    </div>
                 </div>
             </form>
         </div>
 
-        <!-- RESULTS TABLE -->
+        <!-- CHARTS SECTION -->
+        <div class="display-box" id="chartArea" style="display:none; margin-bottom: 30px;">
+           <h2 style="margin-bottom:20px; font-size:18px; color:#0d47a1;">Data Visualization</h2>
+           <div style="max-width: 600px; margin: auto;">
+                <canvas id="mainChart"></canvas>
+           </div>
+        </div>
+
         <div class="display-box" id="resultArea" style="display:none;">
-            <h2 id="resultTitle" style="margin-bottom:20px; color:#333;"></h2>
-            <div id="tableContent">
-                <!-- Data will be loaded here via AJAX -->
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:30px;">
+                <h2 id="resultTitle" style="margin-bottom:0; border-bottom:none; padding-bottom:0;"></h2>
+                <button class="btn-print" onclick="window.print()"><i class="fa fa-print"></i> Print Report</button>
             </div>
             
-            <div class="print-bar">
-                <button class="btn-print" onclick="window.print()"><i class="fa fa-print"></i> Print Report</button>
+            <div id="tableContent">
+                <!-- Data loaded via AJAX -->
             </div>
         </div>
     </div>
+
+    <footer class="footer">
+        © 2026 Dairy Management System | Decision-Support Analytics
+    </footer>
 </div>
 
 <script>
+    let myChart = null;
+
+    function toggleSidebar(){
+      document.getElementById("sidebar").classList.toggle("closed");
+      document.getElementById("main").classList.toggle("full");
+    }
+
     function selectReport(type) {
-        // Reset styles
         document.querySelectorAll('.report-card').forEach(c => c.classList.remove('active'));
-        
-        // Show filter area
         document.getElementById('filterArea').style.display = 'block';
         document.getElementById('reportType').value = type;
         
-        // Customize filters
         const farmerItem = document.getElementById('farmerItem');
         const endDateItem = document.getElementById('endDateItem');
         
         if(type === 'farmer') {
             farmerItem.style.display = 'block';
             endDateItem.style.display = 'block';
-        } else if(type === 'daily') {
+        } else if(type === 'daily' || type === 'leaderboard') {
             farmerItem.style.display = 'none';
-            endDateItem.style.display = 'none';
+            endDateItem.style.display = (type === 'daily') ? 'none' : 'block';
         } else {
             farmerItem.style.display = 'none';
             endDateItem.style.display = 'block';
         }
 
-        // Highlight active
         event.currentTarget.classList.add('active');
-        
-        // Smooth scroll
         document.getElementById('filterArea').scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -195,27 +432,63 @@
         
         document.getElementById('resultArea').style.display = 'block';
         document.getElementById('resultTitle').innerText = 
-            type.charAt(0).toUpperCase() + type.slice(1) + " Collection Report";
+            type.charAt(0).toUpperCase() + type.slice(1) + " Analytics Report";
 
-        // Fetch data from backend
         fetch('/get_report_data/?' + new URLSearchParams(formData))
             .then(res => res.json())
             .then(data => {
                 renderTable(type, data);
+                if (data.chart_labels && data.chart_labels.length > 0) {
+                    renderChart(type, data);
+                } else {
+                    document.getElementById('chartArea').style.display = 'none';
+                }
             });
     };
+
+    function renderChart(type, data) {
+        document.getElementById('chartArea').style.display = 'block';
+        const ctx = document.getElementById('mainChart').getContext('2d');
+        
+        if (myChart) myChart.destroy();
+        
+        myChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: data.chart_labels,
+                datasets: [{
+                    label: 'Milk Volume (Liters)',
+                    data: data.chart_data,
+                    backgroundColor: [
+                        'rgba(13, 71, 161, 0.7)',
+                        'rgba(16, 185, 129, 0.7)',
+                        'rgba(245, 158, 11, 0.7)',
+                        'rgba(239, 68, 68, 0.7)',
+                        'rgba(139, 92, 246, 0.7)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+    }
 
     function renderTable(type, data) {
         let html = '';
         if(!data.records || data.records.length === 0) {
-            html = '<p style="text-align:center; padding:40px;">No records found for this period.</p>';
+            html = '<div style="text-align:center; padding:60px; color:#64748b;"><i class="fa fa-search" style="font-size:40px; margin-bottom:15px; display:block;"></i>No records found for the selected criteria.</div>';
         } else {
-            html = '<table><thead><tr>';
+            html = '<div style="overflow-x:auto;"><table><thead><tr>';
             
             if(type === 'daily') {
-                html += '<th>Session</th><th>Farmers</th><th>Total Liters</th><th>Avg Fat</th><th>Total Amount</th>';
+                html += '<th>Session</th><th>Entry Count</th><th>Total Liters</th><th>Avg Fat %</th><th>Amount</th>';
+            } else if(type === 'leaderboard') {
+                 html += '<th>Rank</th><th>Farmer ID</th><th>Name</th><th>Total Liters</th><th>Total Value</th>';
             } else {
-                html += '<th>Date</th><th>Farmer</th><th>Type</th><th>Liters</th><th>Fat</th><th>Rate</th><th>Total</th>';
+                html += '<th>Date</th><th>Farmer Name</th><th>Type</th><th>Liters</th><th>Fat</th><th>Rate</th><th>Total</th>';
             }
             
             html += '</tr></thead><tbody>';
@@ -223,25 +496,27 @@
             data.records.forEach(r => {
                 html += '<tr>';
                 if(type === 'daily') {
-                    html += `<td>${r.session}</td><td>${r.count}</td><td>${r.liters} L</td><td>${r.fat}%</td><td>₹${r.total}</td>`;
+                    html += `<td>${r.session}</td><td>${r.count}</td><td>${r.liters} L</td><td>${r.fat}%</td><td style="font-weight:700;">₹${r.total}</td>`;
+                } else if(type === 'leaderboard') {
+                     html += `<td>#${r.rank}</td><td style="font-weight:600;">${r.farmerid}</td><td>${r.name}</td><td>${r.liters} L</td><td style="font-weight:700;">₹${r.total}</td>`;
                 } else {
-                    html += `<td>${r.date}</td><td>${r.name}</td><td>${r.type}</td><td>${r.liters}L</td><td>${r.fat}%</td><td>₹${r.rate}</td><td>₹${r.total}</td>`;
+                    html += `<td>${r.date}</td><td style="font-weight:600; color:#0d47a1;">${r.name}</td><td>${r.type}</td><td>${r.liters}L</td><td>${r.fat}%</td><td>₹${r.rate}</td><td style="font-weight:700;">₹${r.total}</td>`;
                 }
                 html += '</tr>';
             });
             
-            html += '</tbody></table>';
-            
-            // Stats
+            html += '</tbody></table></div>';
             html += `
                 <div class="summary-stats">
                     <div class="stat"><span class="stat-label">Total Volume</span><span class="stat-value">${data.total_liters} L</span></div>
-                    <div class="stat"><span class="stat-label">Total Amount</span><span class="stat-value">₹${data.total_amount}</span></div>
-                    <div class="stat"><span class="stat-label">Avg Fat</span><span class="stat-value">${data.avg_fat}%</span></div>
+                    <div class="stat"><span class="stat-label">Gross Value</span><span class="stat-value">₹${data.total_amount}</span></div>
+                    <div class="stat"><span class="stat-label">Advances Issued</span><span class="stat-value" style="color:#ef4444;">₹${data.total_advances}</span></div>
+                    <div class="stat"><span class="stat-label">Net Payable</span><span class="stat-value" style="color:#10b981;">₹${data.net_payable}</span></div>
                 </div>
             `;
         }
         document.getElementById('tableContent').innerHTML = html;
+        document.getElementById('resultArea').scrollIntoView({ behavior: 'smooth' });
     }
 </script>
 

@@ -18,56 +18,66 @@ body{
   background:#f4f6f9;
   min-height:100vh;
   display:flex;
-  flex-direction:column;
 }
 
 /* SIDEBAR */
 .sidebar{
-  width:200px;
+  width:240px;
   background:#0d47a1;
   color:white;
   height:100vh;
   position:fixed;
   left:0;
   top:0;
-  padding-top:65px;
   transition:0.3s;
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
-  box-shadow:2px 0 10px rgba(0,0,0,0.15);
+  overflow-x:hidden;
+  z-index:1000;
+  box-shadow:2px 0 10px rgba(0,0,0,0.1);
 }
 
 .sidebar.closed{
-  width:60px;
+  width:70px;
 }
 
-.sidebar .sidebar-header{
+.sidebar-header{
+  padding:25px 20px;
   text-align:center;
-  padding:20px 10px;
-  font-size:18px;
-  font-weight:bold;
-  border-bottom:1px solid rgba(255,255,255,0.2);
+  background:#0a3d8d;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-header h2{
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:0.5px;
+  white-space:nowrap;
+}
+
+.sidebar.closed .sidebar-header h2{
+  display:none;
 }
 
 .sidebar a{
   display:flex;
   align-items:center;
-  padding:15px 20px;
+  padding:15px 25px;
   color:white;
   text-decoration:none;
-  font-size:15px;
-  border-bottom:1px solid rgba(255,255,255,0.15);
-  transition:0.3s;
+  transition:0.2s;
+  border-left:4px solid transparent;
+  white-space:nowrap;
 }
 
 .sidebar a:hover{
-  background:rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.1);
+  border-left-color:#64b5f6;
 }
 
 .sidebar i{
   width:30px;
+  font-size:18px;
   text-align:center;
+  margin-right:15px;
 }
 
 .sidebar.closed span{
@@ -76,115 +86,107 @@ body{
 
 /* MAIN */
 .main{
-  margin-left:200px;
-  width:100%;
-  min-height:100vh;
+  margin-left:240px;
+  flex:1;
+  width:calc(100% - 240px);
+  transition:0.3s;
   display:flex;
   flex-direction:column;
-  transition:0.3s;
 }
 
 .main.full{
-  margin-left:60px;
+  margin-left:70px;
+  width:calc(100% - 70px);
 }
 
 /* HEADER */
 .header{
-  width:100%;
   height:65px;
-  background:#0d47a1;
+  background:#ffffff;
+  color:#1e293b;
   display:flex;
   align-items:center;
-  justify-content:flex-end; /* CHANGED TO RIGHT */
-  padding:0 25px;
-  color:#fff;
-  box-shadow:0 6px 18px rgba(0,0,0,0.3);
-  position:fixed;
+  justify-content:space-between;
+  padding:0 30px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+  position:sticky;
   top:0;
-  left:0;
-  z-index:100;
+  z-index:900;
 }
 
-.header h3{
-  font-weight:500;
-}
-
-/* FOOTER */
-.footer{
-  background:#0d47a1;
-  color:white;
-  text-align:center;
-  padding:12px;
-  font-size:14px;
-  width:100%;
-  position:fixed;
-  bottom:0;
-  left:0;
-  z-index:100;
-}
-
-/* MAIN CONTENT */
-.main-content{
-  margin-top:65px;
-  margin-bottom:45px;
-  padding:20px;
-  flex:1;
+.header-left{
   display:flex;
-  align-items:flex-start;
-  justify-content:flex-start;
+  align-items:center;
+  gap:20px;
 }
 
-/* FORM */
+.menu-btn, .back-btn{
+  font-size:20px;
+  cursor:pointer;
+  color:#0d47a1;
+  background:none;
+  border:none;
+  transition:0.2s;
+}
+
+.menu-btn:hover, .back-btn:hover{
+  color:#1e88e5;
+  transform:scale(1.1);
+}
+
+/* CONTENT */
+.content{
+  padding:40px;
+  flex:1;
+}
+
+/* FORM BOX */
 .form-container{
-    width:calc(100% - 220px);
     background:white;
-    padding:40px 35px;
-    border-radius:12px;
-    box-shadow:0 8px 20px rgba(0,0,0,0.15);
-    border:1px solid #d1d5db;
-    margin-left:20px;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.05);
+    border:1px solid #f1f5f9;
 }
 
 .form-container h2{
     text-align:left;
-    margin-bottom:30px;
-    color:#1e293b;
-    font-weight:600;
+    margin-bottom:25px;
+    color:#0d47a1;
+    font-weight:700;
     font-size:24px;
-    letter-spacing:0.5px;
 }
 
 .form-container label{
     font-weight:600;
     display:block;
-    margin-top:15px;
     margin-bottom:8px;
     color:#334155;
     font-size:14px;
 }
 
-.form-container input{
+.form-container input, .form-container select{
     width:100%;
     padding:12px 15px;
-    border-radius:6px;
+    border-radius:8px;
     border:1px solid #cbd5e1;
     font-size:15px;
     transition:0.2s;
+    margin-bottom:20px;
 }
 
-.form-container input:focus{
+.form-container input:focus, .form-container select:focus{
     outline:none;
     border-color:#3b82f6;
-    box-shadow:0 0 5px rgba(59,130,246,0.3);
+    box-shadow:0 0 0 3px rgba(59,130,246,0.1);
 }
 
 .form-container button{
     width:100%;
-    padding:14px;
-    margin-top:25px;
+    padding:16px;
     border:none;
-    border-radius:6px;
-    background:#3b82f6;
+    border-radius:8px;
+    background:#10b981;
     color:white;
     font-size:16px;
     font-weight:600;
@@ -193,113 +195,277 @@ body{
 }
 
 .form-container button:hover{
-    background:#2563eb;
+    background:#059669;
+    transform:translateY(-2px);
 }
 
-.form-container .form-footer{
-    text-align:left;
-    margin-top:20px;
-    font-size:13px;
+/* TABLE */
+.table-section{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.05);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#f8fafc;
     color:#64748b;
+    padding:12px 15px;
+    text-align:left;
+    font-size:13px;
+    text-transform:uppercase;
+    border-bottom:2px solid #e2e8f0;
 }
 
-/* RESPONSIVE */
-@media(max-width:1024px){
-  .form-container{
-      width:calc(100% - 40px);
-      margin-left:20px;
-  }
+td{
+    padding:15px;
+    border-bottom:1px solid #f1f5f9;
+    color:#334155;
+    font-size:14px;
+}
+
+tr:hover{
+    background:#f8fafc;
+}
+
+/* FOOTER */
+.footer{
+    background:white;
+    color:#64748b;
+    text-align:center;
+    padding:15px;
+    border-top:1px solid #f1f5f9;
+    font-size:13px;
 }
 
 @media(max-width:768px){
-  .main{
-    margin-left:0;
-  }
-  .sidebar{
-    position:relative;
-    width:100%;
-    height:auto;
-  }
-  .sidebar.closed{
-    width:100%;
-  }
-  .form-container{
-      width:90%;
-      margin-left:auto;
-      margin-right:auto;
-  }
+    .sidebar{ width:0; }
+    .main{ margin-left:0; width:100%; }
 }
 </style>
 </head>
 
 <body>
 
+<!-- SIDEBAR -->
 <div class="sidebar" id="sidebar">
-  <div class="sidebar-header">Dairy Manager</div>
+  <div class="sidebar-header">
+    <h2>Dairy Management</h2>
+  </div>
   <a href="/manager_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
-  <a href="insertstaf"><i class="fa fa-users"></i> <span>Staff Details</span></a>
-  <a href="showwmilk"><i class="fa fa-flask"></i> <span>Milk Collection</span></a>
-  <a href="reports"><i class="fa fa-file"></i> <span>Reports</span></a>
-  <a href="payment_page"><i class="fa fa-money-bill"></i> <span>Payments</span></a>
-  <a href="logcheck"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
+  <a href="/insertfarmer"><i class="fa fa-user-plus"></i><span> Farmer Registration</span></a>
+  <a href="/insertmilktest/"><i class="fa fa-plus-circle"></i> <span>Milk Entry</span></a>
+  <a href="/showwmilk"><i class="fa fa-list-check"></i><span> Collection History</span></a>
+  <a href="/advance_loan"><i class="fa fa-hand-holding-dollar"></i><span> Advances</span></a>
+  <a href="/reports/"><i class="fa fa-file-invoice"></i><span> Reports</span></a>
+  <a href="/payment_page"><i class="fa fa-money-bill-wave"></i><span> Payments</span></a>
+  <a href="/rate_settings"><i class="fa fa-gears"></i><span> Rate Settings</span></a>
+  <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i><span> Logout</span></a>
 </div>
 
+<!-- MAIN -->
 <div class="main" id="main">
 
-  <div class="header">
-    <h3>Farmer Registration</h3>
-  </div>
-
-  <div class="main-content">
-    <div class="form-container">
-        <h2>Farmer Registration</h2>
-        <form method="post">
-            {% csrf_token %}
-            <label>Farmer ID</label>
-            <input type="text" placeholder="Enter Farmer ID" required name="t1">
-            <label>Farmer Name</label>
-            <input type="text" placeholder="Enter Farmer Name" required name="t2">
-            <label>Village</label>
-            <input type="text" placeholder="Enter Village Name" required name="t3">
-            <label>Gender</label>
-            <select name="t4" style="width:100%; padding:12px 15px; border-radius:6px; border:1px solid #cbd5e1; font-size:15px; margin-bottom:15px;" required>
-                <option value="" disabled selected>Select Gender</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-                <option value="Other">Other</option>
-            </select>
-            <label>Mobile Number</label>
-            <input type="text" placeholder="Enter Mobile Number" name="t5" maxlength="15" required style="margin-bottom:15px;">
-            <label>Aadhar Number</label>
-            <input type="text" placeholder="Enter Aadhar Number" name="t6" maxlength="20" required style="margin-bottom:15px;">
-            <label>Bank Account Number</label>
-            <input type="text" placeholder="Enter Bank Account" name="t7" maxlength="50" required style="margin-bottom:15px;">
-            <label>Join Date</label>
-            <input type="date" name="t8" id="joinDate" readonly style="margin-bottom:15px; background-color:#f1f5f9;">
-            <button type="submit">Save Farmer</button>
-        </form>
-        <div class="form-footer">Dairy Management System</div>
+  <header class="header">
+    <div class="header-left">
+        <i class="fa fa-bars menu-btn" onclick="toggleSidebar()"></i>
+        <button onclick="history.back()" class="back-btn" title="Go Back">
+            <i class="fa fa-arrow-left"></i>
+        </button>
+        <h3 style="font-size:20px; font-weight:600;">Farmer Management</h3>
     </div>
-  </div>
+  </header>
 
-</div>
+  <main class="content">
+    
+    <!-- Farmer List Section -->
+    <div id="listSection" class="table-section">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
+            <h2 style="color:#1e293b; font-size:22px; font-weight:700;">Registered Farmers</h2>
+            <button onclick="showForm()" style="width:auto; padding:12px 25px; background:#0d47a1; color:white; border:none; border-radius:8px; font-weight:600; cursor:pointer;">
+                <i class="fa fa-plus-circle"></i> New Farmer
+            </button>
+        </div>
+        
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Village</th>
+                        <th>Mobile</th>
+                        <th>Bank Account</th>
+                        <th>Join Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for farmer in farmers %}
+                    <tr>
+                        <td style="font-weight:600; color:#0d47a1;">{{ farmer.farmer_id }}</td>
+                        <td>{{ farmer.name }}</td>
+                        <td>{{ farmer.village }}</td>
+                        <td>{{ farmer.mobile }}</td>
+                        <td>{{ farmer.bank_account }}</td>
+                        <td>{{ farmer.join_date|date:"F d, Y" }}</td>
+                        <td>
+                            <button onclick="editFarmer('{{ farmer.farmer_id }}', '{{ farmer.name }}', '{{ farmer.village }}', '{{ farmer.gender }}', '{{ farmer.mobile }}', '{{ farmer.aadhar_number }}', '{{ farmer.bank_account }}')" 
+                                    style="padding: 5px 10px; background: #3b82f6; border: none; color: white; border-radius: 4px; cursor: pointer; margin-right: 5px;" title="Edit">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                            <a href="/delete_farmer/{{ farmer.farmer_id }}" 
+                               style="padding: 5px 10px; background: #ef4444; border: none; color: white; border-radius: 4px; display: inline-block; text-decoration: none;" 
+                               onclick="return confirm('Delete this farmer?')" title="Delete">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" style="padding:40px; text-align:center; color:#94a3b8;">No farmers registered yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-<div class="footer">
-  © 2026 Dairy Management System | Farmer Registration
+    <!-- Registration Form Section (Hidden by default) -->
+    <div id="formSection" class="form-container" style="display:none; width:100%; max-width:850px; margin:0 auto;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; border-bottom:2px solid #f1f5f9; padding-bottom:15px;">
+            <h2 id="formTitle" style="margin-bottom:0;">Register New Farmer</h2>
+            <button onclick="showList()" style="width:auto; padding:10px 20px; background:#64748b; color:white; border:none; border-radius:8px; font-size:13px; cursor:pointer;">
+                <i class="fa fa-arrow-left"></i> Back to List
+            </button>
+        </div>
+        
+        <form method="post" id="farmerForm">
+            {% csrf_token %}
+            <input type="hidden" name="action" id="formAction" value="create">
+            
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:25px;">
+                
+                <div>
+                    <label>Farmer ID</label>
+                    <input type="text" value="{{ next_id }}" required name="t1" readonly style="background-color:#f8fafc; color:#64748b; cursor:not-allowed;">
+                </div>
+                <div>
+                    <label>Farmer Name</label>
+                    <input type="text" placeholder="Enter Farmer Name" required name="t2" 
+                        pattern="^[A-Za-z]+( [A-Za-z]+)*$" 
+                        title="Farmer Name should only contain alphabets and single spaces" 
+                        oninput="this.value = this.value.replace(/[^A-Za-z ]/g, '').replace(/ +/g, ' ').replace(/^ /, '')">
+                </div>
+
+                <div>
+                    <label>Village</label>
+                    <input type="text" placeholder="Enter Village Name" required name="t3" 
+                        pattern="^[A-Za-z]+( [A-Za-z]+)*$" 
+                        title="Village Name should only contain alphabets and single spaces" 
+                        oninput="this.value = this.value.replace(/[^A-Za-z ]/g, '').replace(/ +/g, ' ').replace(/^ /, '')">
+                </div>
+                <div>
+                    <label>Gender</label>
+                    <select name="t4" required>
+                        <option value="" disabled selected>Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Mobile Number</label>
+                    <input type="text" placeholder="10-digit Mobile" name="t5" pattern="[0-9]{10}" maxlength="10" minlength="10" required title="Mobile number must be exactly 10 digits" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                </div>
+                <div>
+                    <label>Aadhar Number</label>
+                    <input type="text" placeholder="12-digit Aadhar" name="t6" pattern="[0-9]{12}" maxlength="12" minlength="12" required title="Aadhar number must be exactly 12 digits" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                </div>
+
+                <div>
+                    <label>Bank Account Number</label>
+                    <input type="text" placeholder="Bank Account (9-18 digits)" name="t7" pattern="[0-9]{9,18}" maxlength="18" minlength="9" required title="Bank account must be between 9 and 18 digits" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                </div>
+                <div>
+                    <label>Join Date</label>
+                    <input type="date" name="t8" id="joinDate" readonly style="background-color:#f1f5f9; cursor:not-allowed;">
+                </div>
+
+            </div>
+
+            <div style="margin-top:30px;">
+                <button type="submit" id="submitBtn">
+                    <i class="fa fa-save"></i> Save Farmer Registration
+                </button>
+            </div>
+        </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    © 2026 Dairy Management System | High-Performance Dairy Operations
+  </footer>
+
 </div>
 
 <script>
 function toggleSidebar(){
-  let sidebar=document.getElementById("sidebar");
-  let main=document.getElementById("main");
-  sidebar.classList.toggle("closed");
-  main.classList.toggle("full");
+  document.getElementById("sidebar").classList.toggle("closed");
+  document.getElementById("main").classList.toggle("full");
+}
+
+function showForm() {
+    resetForm();
+    document.getElementById('listSection').style.display = 'none';
+    document.getElementById('formSection').style.display = 'block';
+}
+
+function showList() {
+    document.getElementById('listSection').style.display = 'block';
+    document.getElementById('formSection').style.display = 'none';
+}
+
+function resetForm() {
+    document.getElementById('farmerForm').reset();
+    document.getElementById('formTitle').innerText = "Register New Farmer";
+    document.getElementById('formAction').value = "create";
+    document.getElementById('submitBtn').innerHTML = '<i class="fa fa-save"></i> Save Farmer Registration';
+    document.querySelector('input[name="t1"]').value = "{{ next_id }}";
+    document.querySelector('input[name="t1"]').readOnly = true;
+    document.querySelector('input[name="t1"]').style.background = "#f8fafc";
+    document.getElementById("joinDate").valueAsDate = new Date();
+}
+
+function editFarmer(id, name, village, gender, mobile, aadhar, bank) {
+    document.getElementById('listSection').style.display = 'none';
+    document.getElementById('formSection').style.display = 'block';
+    
+    document.getElementById('formTitle').innerText = "Edit Farmer Details: #" + id;
+    document.getElementById('formAction').value = "update";
+    document.getElementById('submitBtn').innerHTML = '<i class="fa fa-sync"></i> Update Farmer Details';
+    
+    document.querySelector('input[name="t1"]').value = id;
+    document.querySelector('input[name="t1"]').readOnly = true;
+    document.querySelector('input[name="t2"]').value = name;
+    document.querySelector('input[name="t3"]').value = village;
+    document.querySelector('select[name="t4"]').value = gender;
+    document.querySelector('input[name="t5"]').value = mobile;
+    document.querySelector('input[name="t6"]').value = aadhar;
+    document.querySelector('input[name="t7"]').value = bank;
 }
 
 window.onload = function() {
-  document.getElementById("joinDate").valueAsDate = new Date();
+    document.getElementById("joinDate").valueAsDate = new Date();
 };
 </script>
 
 </body>
 </html>
+>

@@ -3,283 +3,389 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Dairy Management System | Farmer Details</title>
+<title>Collection Records | Dairy Management</title>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
-
-/* RESET */
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:"Segoe UI",Arial;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
 }
 
-/* BODY */
 body{
-background:#eef2f7;
-min-height:100vh;
-display:flex;
+  background:#f4f6f9;
+  min-height:100vh;
+  display:flex;
 }
 
 /* SIDEBAR */
 .sidebar{
-width:200px;
-background:#0d47a1;
-color:white;
-height:100vh;
-position:fixed;
-left:0;
-top:0;
-padding-top:65px; /* 🔥 move content down */
-overflow:hidden;
-box-shadow:2px 0 10px rgba(0,0,0,0.15);
+  width:240px;
+  background:#0d47a1;
+  color:white;
+  height:100vh;
+  position:fixed;
+  left:0;
+  top:0;
+  transition:0.3s;
+  overflow-x:hidden;
+  z-index:1000;
+  box-shadow:2px 0 10px rgba(0,0,0,0.1);
 }
 
-.sidebar .sidebar-title{
-font-size:18px;
-font-weight:bold;
-padding:15px;
-text-align:center;
-background:rgba(255,255,255,0.1);
-margin-bottom:10px;
-border-radius:6px;
+.sidebar.closed{
+  width:70px;
+}
+
+.sidebar-header{
+  padding:25px 20px;
+  text-align:center;
+  background:#0a3d8d;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-header h2{
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:0.5px;
+  white-space:nowrap;
+}
+
+.sidebar.closed .sidebar-header h2{
+  display:none;
 }
 
 .sidebar a{
-display:flex;
-align-items:center;
-padding:14px 18px;
-color:white;
-text-decoration:none;
-font-size:14px;
-border-bottom:1px solid rgba(255,255,255,0.15);
+  display:flex;
+  align-items:center;
+  padding:15px 25px;
+  color:white;
+  text-decoration:none;
+  transition:0.2s;
+  border-left:4px solid transparent;
+  white-space:nowrap;
 }
 
 .sidebar a:hover{
-background:rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.1);
+  border-left-color:#64b5f6;
 }
 
 .sidebar i{
-width:30px;
-text-align:center;
+  width:30px;
+  font-size:18px;
+  text-align:center;
+  margin-right:15px;
+}
+
+.sidebar.closed span{
+  display:none;
 }
 
 /* MAIN */
 .main{
-margin-left:200px;
-width:100%;
-min-height:100vh;
-display:flex;
-flex-direction:column;
+  margin-left:240px;
+  flex:1;
+  width:calc(100% - 240px);
+  transition:0.3s;
+  display:flex;
+  flex-direction:column;
+}
+
+.main.full{
+  margin-left:70px;
+  width:calc(100% - 70px);
 }
 
 /* HEADER */
 .header{
-background:#0d47a1;
-color:white;
-height:65px;
-display:flex;
-align-items:center;
-justify-content:flex-end;
-padding:0 25px;
-box-shadow:0 3px 10px rgba(0,0,0,0.2);
+  height:65px;
+  background:#ffffff;
+  color:#1e293b;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 30px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+  position:sticky;
+  top:0;
+  z-index:900;
 }
 
-.header h3{
-font-weight:500;
-margin-right:10px;
+.header-left{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.menu-btn, .back-btn{
+  font-size:20px;
+  cursor:pointer;
+  color:#0d47a1;
+  background:none;
+  border:none;
+  transition:0.2s;
+}
+
+.menu-btn:hover, .back-btn:hover{
+  color:#1e88e5;
+  transform:scale(1.1);
 }
 
 /* CONTENT */
 .content{
-padding:30px;
-flex:1;
-display:flex;
-justify-content:center;
+  padding:40px;
+  flex:1;
 }
 
-/* TABLE CONTAINER */
-.table-box{
-background:white;
-width:100%;
-max-width:1100px;
-padding:30px;
-border-radius:10px;
-box-shadow:0 5px 15px rgba(0,0,0,0.1);
+/* TABLE SECTION */
+.table-container {
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.05);
+    border:1px solid #f1f5f9;
 }
 
-.table-box h2{
-margin-bottom:20px;
-color:#1565c0;
-text-align:center;
+.table-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+    padding-bottom:15px;
+    border-bottom:2px solid #f1f5f9;
 }
 
-/* TABLE */
-table{
-width:100%;
-border-collapse:collapse;
+.table-header h2 {
+    color:#0d47a1;
+    font-weight:700;
 }
 
-table th{
-background:#1565c0;
-color:white;
-padding:12px;
+table {
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:20px;
 }
 
-table td{
-padding:10px;
-border-bottom:1px solid #ddd;
-text-align:center;
+th {
+    background:#f8fafc;
+    color:#64748b;
+    padding:12px 15px;
+    text-align:left;
+    font-size:13px;
+    font-weight:600;
+    text-transform:uppercase;
+    border-bottom:2px solid #e2e8f0;
 }
 
-table tr:hover{
-background:#f2f7ff;
+td {
+    padding:15px;
+    border-bottom:1px solid #f1f5f9;
+    color:#334155;
+    font-size:14px;
 }
 
-/* DELETE BUTTON */
-.delete-btn{
-padding:6px 14px;
-background:#e53935;
-color:white;
-border-radius:5px;
-text-decoration:none;
-font-size:13px;
+tr:hover {
+    background-color:#f8fafc;
 }
 
-.delete-btn:hover{
-background:#b71c1c;
+/* ACTIONS */
+.btn-edit { color:#3b82f6; margin-right:10px; text-decoration:none; font-weight:600; font-size:16px;}
+.btn-delete { color:#ef4444; margin-right:10px; text-decoration:none; font-weight:600; font-size:16px;}
+.btn-print { 
+    background:none; border:none; color:#10b981; margin-right:10px; 
+    cursor:pointer; font-weight:600; font-size:16.5px; transition:0.2s;
 }
-
-/* EDIT BUTTON */
-.edit-btn{
-padding:6px 14px;
-background:#43a047;
-color:white;
-border-radius:5px;
-text-decoration:none;
-font-size:13px;
-}
-
-.edit-btn:hover{
-background:#2e7d32;
-}
+.btn-edit:hover, .btn-delete:hover, .btn-print:hover { transform: scale(1.2); opacity: 0.8; }
 
 /* FOOTER */
-.footer{
-background:#0d47a1;
-color:white;
-text-align:center;
-padding:15px;
-font-size:14px;
+.footer {
+    background:white;
+    color:#64748b;
+    text-align:center;
+    padding:15px;
+    border-top:1px solid #f1f5f9;
+    font-size:13px;
 }
 
-/* RESPONSIVE */
 @media(max-width:768px){
-.main{
-margin-left:0;
+  .sidebar{ width:0; }
+  .main{ margin-left:0; width:100%; }
 }
-.sidebar{
-width:100%;
-height:auto;
-position:relative;
-padding-top:20px;
-}
-}
-
 </style>
 </head>
 
 <body>
 
 <!-- SIDEBAR -->
-<!-- SIDEBAR -->
-<div class="sidebar">
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>Dairy Management</h2>
+  </div>
     {% if request.session.utype == "manager" %}
-    <div class="sidebar-title">Dairy Manager</div>
     <a href="/manager_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
-    <a href="/insertfarmer"><i class="fa fa-user-plus"></i><span> Generate Farmer ID</span></a>
-    <a href="/insertmilktest/"><i class="fa fa-plus"></i> <span>Milik Entry</span></a>
-    <a href="/showwmilk"><i class="fa fa-flask"></i> <span>Data Collection</span></a>
-    <a href="/reports/"><i class="fa fa-file"></i> <span>Reports</span></a>
-    <a href="/advance_loan"><i class="fa fa-hand-holding-dollar"></i> <span>Advances</span></a>
-    <a href="/payment_page"><i class="fa fa-money-bill"></i><span> Payments</span></a>
-    <a href="/rate_settings"><i class="fa fa-chart-line"></i><span> Rate Settings</span></a>
-    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
+    <a href="/insertfarmer"><i class="fa fa-user-plus"></i><span> Farmer Registration</span></a>
+    <a href="/insertmilktest/"><i class="fa fa-plus-circle"></i> <span>Milk Entry</span></a>
+    <a href="/showwmilk"><i class="fa fa-list-check"></i><span> Collection History</span></a>
+    <a href="/advance_loan"><i class="fa fa-hand-holding-dollar"></i><span> Advances</span></a>
+    <a href="/reports/"><i class="fa fa-file-invoice"></i><span> Reports</span></a>
+    <a href="/payment_page"><i class="fa fa-money-bill-wave"></i><span> Payments</span></a>
+    <a href="/rate_settings"><i class="fa fa-gears"></i><span> Rate Settings</span></a>
     {% else %}
-    <div class="sidebar-title">Dairy Operator</div>
     <a href="/operator_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
-    <a href="/insertmilktest/"><i class="fa fa-plus"></i> <span>Milik Entry</span></a>
-    <a href="/showwmilk"><i class="fa fa-flask"></i> <span>Data Collection</span></a>
-    <a href="/reports/"><i class="fa fa-file"></i> <span>Reports</span></a>
-    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
+    <a href="/insertmilktest/"><i class="fa fa-plus-circle"></i> <span>Milk Entry</span></a>
+    <a href="/showwmilk"><i class="fa fa-list-check"></i><span> Collection History</span></a>
+    <a href="/reports/"><i class="fa fa-file-invoice"></i><span> Reports</span></a>
     {% endif %}
+    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
 </div>
 
 <!-- MAIN -->
-<div class="main">
+<div class="main" id="main">
 
-<!-- HEADER -->
-<div class="header">
-<h3>Collected Milk</h3>
+  <header class="header">
+    <div class="header-left">
+        <i class="fa fa-bars menu-btn" onclick="toggleSidebar()"></i>
+        <button onclick="history.back()" class="back-btn" title="Go Back">
+            <i class="fa fa-arrow-left"></i>
+        </button>
+        <h3 style="font-size:20px; font-weight:600;">Collection Records</h3>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <div class="table-container">
+        <div class="table-header">
+            <h2>Collection History</h2>
+            <div style="font-size:14px; color:#64748b;">
+                <i class="fa fa-info-circle"></i> Total Records: {{ data|length }}
+            </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Session</th>
+                        <th>Milk (L)</th>
+                        <th>Fat %</th>
+                        <th>Rate</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in data %}
+                    <tr>
+                        <td class="col-date">{{ i.date|date:"d-m-Y" }}</td>
+                        <td style="font-weight:600; color:#0d47a1;">{{ i.farmerid }}</td>
+                        <td class="col-name">{{ i.name }}</td>
+                        <td>
+                            <span style="padding:4px 10px; border-radius:12px; font-size:12px; font-weight:600; 
+                                {% if i.session == 'Morning' %} background:#fff3e0; color:#e65100; {% else %} background:#e8f5e9; color:#2e7d32; {% endif %}">
+                                {{ i.session }}
+                            </span>
+                        </td>
+                        <td style="font-weight:600;">{{ i.milkqty }}</td>
+                        <td>{{ i.fat }}</td>
+                        <td>₹{{ i.rate|floatformat:2 }}</td>
+                        <td style="font-weight:700; color:#1e293b;">₹{{ i.total|floatformat:2 }}</td>
+                        <td>
+                            <a href="/editmilktest/{{ i.id }}" class="btn-edit" title="Edit"><i class="fa fa-edit"></i></a>
+                            <a href="/deletemilktest/{{ i.id }}" class="btn-delete" title="Delete" onclick="return confirm('Delete this record?')"><i class="fa fa-trash"></i></a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="9" style="text-align:center; padding:50px; color:#94a3b8;">
+                            <i class="fa fa-folder-open" style="font-size:30px; display:block; margin-bottom:10px;"></i>
+                            No collection records found for today.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    © 2026 Dairy Management System | High-Performance Dairy Operations
+  </footer>
+
 </div>
 
-<!-- CONTENT -->
-<div class="content">
+<script>
+function toggleSidebar(){
+  document.getElementById("sidebar").classList.toggle("closed");
+  document.getElementById("main").classList.toggle("full");
+}
 
-<div class="table-box">
-<h2>Milk Collection Details</h2>
-
-<table>
-<tr>
-<th>Farmer ID</th>
-<th>Name</th>
-<th>Date</th>
-<th>Session</th>
-<th>Type</th>
-<th>Milk Qty</th>
-<th>Fat</th>
-<th>SNF</th>
-<th>Rate</th>
-<th>Total</th>
-<th>Edit</th>
-<th>Delete</th>
-</tr>
-
-{% for i in userdict %}
-<tr>
-<td>{{ i.farmerid }}</td>
-<td>{{ i.name }}</td>
-<td>{{ i.date }}</td>
-<td>{{ i.session }}</td>
-<td>{{ i.milk_type }}</td>
-<td>{{ i.milkqty }}</td>
-<td>{{ i.fat }}</td>
-<td>{{ i.snf }}</td>
-<td>{{ i.rate }}</td>
-<td>{{ i.total }}</td>
-<td>
-<a class="edit-btn" href="{% url 'editmilktest' i.id %}">Edit</a>
-</td>
-<td>
-<a class="delete-btn" href="{% url 'deletemilktest' i.id %}">Delete</a>
-</td>
-</tr>
-{% endfor %}
-
-</table>
-</div>
-
-</div>
-
-<!-- FOOTER -->
-<div class="footer">
-© 2026 Dairy Management System | Smart Milk Collection
-</div>
-
-</div>
+function printReceipt(data) {
+    const receiptHtml = `
+        <html>
+        <head>
+            <title>Milk Receipt - ${data.farmerid}</title>
+            <style>
+                body { font-family: 'Courier New', Courier, monospace; width: 300px; margin: 0 auto; padding: 20px; color: #000; }
+                .header { text-align: center; border-bottom: 2px dashed #000; padding-bottom: 10px; margin-bottom: 10px; }
+                .header h2 { margin: 5px 0; font-size: 18px; text-transform: uppercase; }
+                .header p { margin: 2px 0; font-size: 12px; }
+                .details { margin-bottom: 10px; font-size: 14px; line-height: 1.6; }
+                .details div { display: flex; justify-content: space-between; }
+                .items { border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 5px 0; margin-bottom: 10px; }
+                .items table { width: 100%; font-size: 14px; }
+                .total { font-size: 18px; font-weight: bold; text-align: right; margin-top: 10px; padding-top: 5px; border-top: 2px solid #000; }
+                .footer { text-align: center; margin-top: 20px; font-size: 12px; border-top: 1px dashed #000; padding-top: 10px; }
+                @media print {
+                    @page { margin: 0; }
+                    body { margin: 10mm; }
+                }
+            </style>
+        </head>
+        <body onload="window.print(); window.close();">
+            <div class="header">
+                <h2>SHIVA DAIRY</h2>
+                <p>Milk Collection Center</p>
+                <p>${new Date().toLocaleDateString()}</p>
+            </div>
+            <div class="details">
+                <div><span>Date:</span> <span>${data.date}</span></div>
+                <div><span>Farmer ID:</span> <span>${data.farmerid}</span></div>
+                <div><span>Name:</span> <span>${data.name}</span></div>
+                <div><span>Session:</span> <span>${data.session}</span></div>
+                <div><span>Type:</span> <span>${data.milk_type || 'Cow'}</span></div>
+            </div>
+            <div class="items">
+                <table>
+                    <tr><td>Qty (Ltr):</td><td style="text-align:right">${data.milkqty}</td></tr>
+                    <tr><td>Fat (%):</td><td style="text-align:right">${data.fat}</td></tr>
+                    <tr><td>Rate (₹):</td><td style="text-align:right">${data.rate}</td></tr>
+                </table>
+            </div>
+            <div class="total">
+                Total: ₹${parseFloat(data.total).toFixed(2)}
+            </div>
+            <div class="footer">
+                <p>Thank you for your business!</p>
+                <p>Keep this receipt for reference.</p>
+            </div>
+        </body>
+        </html>
+    `;
+    const win = window.open("", "_blank", "width=400,height=600");
+    win.document.write(receiptHtml);
+    win.document.close();
+}
+</script>
 
 </body>
 </html>

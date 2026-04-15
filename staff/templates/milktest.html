@@ -3,226 +3,379 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Dairy Milk Entry</title>
+<title>Milk Entry | Dairy Management</title>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial;}
-body{background:#eef2f7;min-height:100vh;display:flex;}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
 
+body{
+  background:#f4f6f9;
+  min-height:100vh;
+  display:flex;
+}
+
+/* SIDEBAR */
 .sidebar{
-    width:200px;
-    background:#0d47a1;
-    color:white;
-    height:100vh;
-    position:fixed;
-    left:0;
-    top:0;
-    padding-top:65px;
+  width:240px;
+  background:#0d47a1;
+  color:white;
+  height:100vh;
+  position:fixed;
+  left:0;
+  top:0;
+  transition:0.3s;
+  overflow-x:hidden;
+  z-index:1000;
+  box-shadow:2px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar.closed{
+  width:70px;
+}
+
+.sidebar-header{
+  padding:25px 20px;
+  text-align:center;
+  background:#0a3d8d;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-header h2{
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:0.5px;
+  white-space:nowrap;
+}
+
+.sidebar.closed .sidebar-header h2{
+  display:none;
 }
 
 .sidebar a{
-    display:flex;
-    align-items:center;
-    padding:14px 18px;
-    color:white;
-    text-decoration:none;
+  display:flex;
+  align-items:center;
+  padding:15px 25px;
+  color:white;
+  text-decoration:none;
+  transition:0.2s;
+  border-left:4px solid transparent;
+  white-space:nowrap;
 }
 
-.sidebar a:hover{background:rgba(255,255,255,0.1);}
-.sidebar i{width:30px;text-align:center;}
-
-.sidebar-title{
-    font-size:18px;
-    font-weight:bold;
-    padding:15px;
-    text-align:center;
+.sidebar a:hover{
+  background:rgba(255,255,255,0.1);
+  border-left-color:#64b5f6;
 }
 
+.sidebar i{
+  width:30px;
+  font-size:18px;
+  text-align:center;
+  margin-right:15px;
+}
+
+.sidebar.closed span{
+  display:none;
+}
+
+/* MAIN */
 .main{
-    margin-left:200px;
-    width:100%;
-    display:flex;
-    flex-direction:column;
+  margin-left:240px;
+  flex:1;
+  width:calc(100% - 240px);
+  transition:0.3s;
+  display:flex;
+  flex-direction:column;
 }
 
+.main.full{
+  margin-left:70px;
+  width:calc(100% - 70px);
+}
+
+/* HEADER */
 .header{
-    background:#0d47a1;
-    color:white;
-    height:65px;
-    display:flex;
-    align-items:center;
-    justify-content:flex-end;
-    padding:0 25px;
+  height:65px;
+  background:#ffffff;
+  color:#1e293b;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 30px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+  position:sticky;
+  top:0;
+  z-index:900;
 }
 
+.header-left{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.menu-btn, .back-btn{
+  font-size:20px;
+  cursor:pointer;
+  color:#0d47a1;
+  background:none;
+  border:none;
+  transition:0.2s;
+}
+
+.menu-btn:hover, .back-btn:hover{
+  color:#1e88e5;
+  transform:scale(1.1);
+}
+
+/* CONTENT */
 .content{
-    padding:30px;
-    flex:1;
-    display:flex;
-    justify-content:center;
+  padding:40px;
+  flex:1;
 }
 
-.form-box{
+/* FORM BOX */
+.form-container {
     background:white;
-    width:100%;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.05);
     max-width:900px;
-    padding:35px;
-    border-radius:10px;
+    margin:0 auto;
+    border:1px solid #f1f5f9;
 }
 
-.form-grid{
+.form-container h2 {
+    margin-bottom:30px;
+    color:#0d47a1;
+    font-weight:700;
+    font-size:24px;
+    border-bottom:2px solid #f1f5f9;
+    padding-bottom:15px;
+}
+
+.form-grid {
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:20px;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
 }
 
-input,select{
-    padding:12px;
-    border:1px solid #ccc;
-    border-radius:6px;
+.form-group label {
+    display:block;
+    font-weight:600;
+    margin-bottom:8px;
+    color:#334155;
+    font-size:14px;
 }
 
-button{
-    grid-column:1/-1;
-    background:#1565c0;
+.form-group input, .form-group select {
+    width:100%;
+    padding:12px 15px;
+    border-radius:8px;
+    border:1px solid #cbd5e1;
+    font-size:15px;
+    transition:0.2s;
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline:none;
+    border-color:#3b82f6;
+    box-shadow:0 0 0 3px rgba(59,130,246,0.1);
+}
+
+.form-group input[readonly] {
+    background-color:#f8fafc;
+    color:#64748b;
+    cursor:not-allowed;
+}
+
+.submit-btn {
+    grid-column:1 / -1;
+    background:#10b981;
     color:white;
     border:none;
-    padding:14px;
+    padding:16px;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:600;
     cursor:pointer;
+    transition:0.3s;
+    margin-top:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
 }
 
+.submit-btn:hover {
+    background:#059669;
+    transform:translateY(-2px);
+    box-shadow:0 4px 12px rgba(16,185,129,0.2);
+}
+
+/* FOOTER */
 .footer{
-    background:#0d47a1;
-    color:white;
+    background:white;
+    color:#64748b;
     text-align:center;
     padding:15px;
+    border-top:1px solid #f1f5f9;
+    font-size:13px;
+}
+
+@media(max-width:768px){
+    .sidebar{ width:0; }
+    .main{ margin-left:0; width:100%; }
+    .form-grid{ grid-template-columns:1fr; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="sidebar">
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>Dairy Management</h2>
+  </div>
     {% if request.session.utype == "manager" %}
-    <div class="sidebar-title">Dairy Manager</div>
     <a href="/manager_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
-    <a href="/insertfarmer"><i class="fa fa-user-plus"></i><span> Generate Farmer ID</span></a>
-    <a href="/insertmilktest/"><i class="fa fa-plus"></i> <span>Milik Entry</span></a>
-    <a href="/showwmilk"><i class="fa fa-flask"></i> <span>Data Collection</span></a>
-    <a href="/reports/"><i class="fa fa-file"></i> <span>Reports</span></a>
-    <a href="/advance_loan"><i class="fa fa-hand-holding-dollar"></i> <span>Advances</span></a>
-    <a href="/payment_page"><i class="fa fa-money-bill"></i><span> Payments</span></a>
-    <a href="/rate_settings"><i class="fa fa-chart-line"></i><span> Rate Settings</span></a>
-    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
+    <a href="/insertfarmer"><i class="fa fa-user-plus"></i><span> Farmer Registration</span></a>
+    <a href="/insertmilktest/"><i class="fa fa-plus-circle"></i> <span>Milk Entry</span></a>
+    <a href="/showwmilk"><i class="fa fa-list-check"></i><span> Collection History</span></a>
+    <a href="/advance_loan"><i class="fa fa-hand-holding-dollar"></i><span> Advances</span></a>
+    <a href="/reports/"><i class="fa fa-file-invoice"></i><span> Reports</span></a>
+    <a href="/payment_page"><i class="fa fa-money-bill-wave"></i><span> Payments</span></a>
+    <a href="/rate_settings"><i class="fa fa-gears"></i><span> Rate Settings</span></a>
     {% else %}
-    <div class="sidebar-title">Dairy Operator</div>
     <a href="/operator_dashboard"><i class="fa fa-home"></i> <span>Home Dashboard</span></a>
-    <a href="/insertmilktest/"><i class="fa fa-plus"></i> <span>Milik Entry</span></a>
-    <a href="/showwmilk"><i class="fa fa-flask"></i> <span>Data Collection</span></a>
-    <a href="/reports/"><i class="fa fa-file"></i> <span>Reports</span></a>
-    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
+    <a href="/insertmilktest/"><i class="fa fa-plus-circle"></i> <span>Milk Entry</span></a>
+    <a href="/showwmilk"><i class="fa fa-list-check"></i><span> Collection History</span></a>
+    <a href="/reports/"><i class="fa fa-file-invoice"></i><span> Reports</span></a>
     {% endif %}
+    <a href="{% url 'logcheck' %}"><i class="fa fa-right-from-bracket"></i> <span>Logout</span></a>
 </div>
 
-<div class="main">
+<!-- MAIN -->
+<div class="main" id="main">
 
-<div class="header">
-    <h3>Milk Collection Form</h3>
-</div>
+  <header class="header">
+    <div class="header-left">
+        <i class="fa fa-bars menu-btn" onclick="toggleSidebar()"></i>
+        <button onclick="history.back()" class="back-btn" title="Go Back">
+            <i class="fa fa-arrow-left"></i>
+        </button>
+        <h3 style="font-size:20px; font-weight:600;">Milk Data Entry</h3>
+    </div>
+  </header>
 
-<div class="content">
-<div class="form-box">
+  <main class="content">
 
-<h2>Milk Entry</h2>
+    <div class="form-container">
+        <h2>Record Daily Collection</h2>
 
-<form method="POST" id="milkForm">
-{% csrf_token %}
+        <form method="POST" id="milkForm">
+            {% csrf_token %}
+            
+            <input type="hidden" id="isEdit" value="{{ is_edit|default:'false' }}">
+            <input type="hidden" name="record_id" value="{{ record.id|default:'' }}">
 
-<!-- 🔥 Hidden field for edit mode -->
-<input type="hidden" id="isEdit" value="{{ is_edit|default:'false' }}">
-<input type="hidden" name="record_id" value="{{ record.id|default:'' }}">
+            <div class="form-grid">
+                
+                <div class="form-group">
+                    <label><i class="fa fa-calendar-alt"></i> Date</label>
+                    <input type="date" name="t3" id="dateField" value="{{ record.date|date:'Y-m-d' }}">
+                </div>
 
-<div class="form-grid">
+                <div class="form-group">
+                    <label><i class="fa fa-hashtag"></i> Farmer ID</label>
+                    <input type="text" placeholder="Enter ID" name="t1" id="farmerId" value="{{ record.farmerid|default:'' }}" required>
+                </div>
 
-<div>
-    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">Date</label>
-    <input type="date" name="t3" id="dateField" value="{{ record.date|date:'Y-m-d' }}">
-</div>
-<div>
-    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">Farmer ID</label>
-    <input type="text" placeholder="Farmer ID" name="t1" id="farmerId" value="{{ record.farmerid|default:'' }}" required>
-</div>
-<div>
-    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">Farmer Name</label>
-    <input type="text" placeholder="Farmer Name" name="t2" id="farmerName" readonly value="{{ record.name|default:'' }}">
-</div>
-<div>
-    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">Session</label>
-    <select name="t4" id="session">
-        <option {% if record.session == 'Morning' %}selected{% endif %}>Morning</option>
-        <option {% if record.session == 'Evening' %}selected{% endif %}>Evening</option>
-    </select>
-</div>
-<div>
-    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">Milk Type</label>
-    <select name="t10" id="milkType">
-        <option {% if record.milk_type == 'Cow' %}selected{% endif %}>Cow</option>
-        <option {% if record.milk_type == 'Buffalo' %}selected{% endif %}>Buffalo</option>
-    </select>
-</div>
-<div>
-    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">Amount (Liters)</label>
-    <input type="number" placeholder="Milk Qty" name="t5" id="qty" step="any" value="{{ record.milkqty|default:'' }}" required>
-</div>
-<div>
-    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">Fat %</label>
-    <input type="number" placeholder="Fat %" name="t6" id="fat" step="any" value="{{ record.fat|default:'' }}" required>
-</div>
-<div>
-    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">SNF (Optional)</label>
-    <input type="number" placeholder="SNF" name="t7" id="snf" step="any" value="{{ record.snf|default_if_none:'' }}">
-</div>
+                <div class="form-group">
+                    <label><i class="fa fa-user"></i> Farmer Name</label>
+                    <input type="text" placeholder="Auto-fetched Name" name="t2" id="farmerName" readonly value="{{ record.name|default:'' }}">
+                </div>
 
-<div>
-    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">Rate Per Liter (₹)</label>
-    <input type="number" placeholder="Rate" name="t8" id="rate" readonly step="any" value="{{ record.rate|default:'' }}">
-</div>
-<div>
-    <label style="font-weight:bold; color:#1565c0; font-size:14px; margin-bottom:5px; display:block;">Total Amount (₹)</label>
-    <input type="number" placeholder="Amount" name="t9" id="amount" readonly step="any" value="{{ record.total|default:'' }}">
-</div>
+                <div class="form-group">
+                    <label><i class="fa fa-clock"></i> Session</label>
+                    <select name="t4" id="session">
+                        <option {% if record.session == 'Morning' %}selected{% endif %}>Morning</option>
+                        <option {% if record.session == 'Evening' %}selected{% endif %}>Evening</option>
+                    </select>
+                </div>
 
-<button type="submit">Save Milk Entry</button>
+                <div class="form-group">
+                    <label><i class="fa fa-cow"></i> Milk Type</label>
+                    <select name="t10" id="milkType">
+                        <option {% if record.milk_type == 'Cow' %}selected{% endif %}>Cow</option>
+                        <option {% if record.milk_type == 'Buffalo' %}selected{% endif %}>Buffalo</option>
+                    </select>
+                </div>
 
-</div>
-</form>
+                <div class="form-group">
+                    <label><i class="fa fa-fill-drip"></i> Amount (Liters)</label>
+                    <input type="number" placeholder="Enter Qty" name="t5" id="qty" step="any" value="{{ record.milkqty|default:'' }}" required>
+                </div>
 
-</div>
-</div>
+                <div class="form-group">
+                    <label><i class="fa fa-percentage"></i> Fat %</label>
+                    <input type="number" placeholder="Enter Fat" name="t6" id="fat" step="any" value="{{ record.fat|default:'' }}" required>
+                </div>
 
-<div class="footer">© 2026 Dairy Management System</div>
+                <div class="form-group">
+                    <label><i class="fa fa-vial"></i> SNF (Optional)</label>
+                    <input type="number" placeholder="Enter SNF" name="t7" id="snf" step="any" value="{{ record.snf|default_if_none:'' }}">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa fa-tag"></i> Rate Per Liter (₹)</label>
+                    <input type="number" name="t8" id="rate" readonly step="any" value="{{ record.rate|default:'' }}">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa fa-wallet"></i> Total Amount (₹)</label>
+                    <input type="number" name="t9" id="amount" readonly step="any" value="{{ record.total|default:'' }}" style="font-weight:700; color:#0d47a1; background:#e3f2fd;">
+                </div>
+
+                <button type="submit" class="submit-btn" id="saveButton">
+                    <i class="fa fa-save"></i> Save & Generate Receipt
+                </button>
+
+            </div>
+        </form>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    © 2026 Dairy Management System | High-Performance Dairy Operations
+  </footer>
 
 </div>
 
 <script>
+// Toggle Sidebar
+function toggleSidebar(){
+  document.getElementById("sidebar").classList.toggle("closed");
+  document.getElementById("main").classList.toggle("full");
+}
 
 // Auto date
 if ("{{ is_edit }}" !== "true") {
-    document.getElementById("dateField").value =
-        new Date().toISOString().split("T")[0];
+    document.getElementById("dateField").value = new Date().toISOString().split("T")[0];
 }
 
-// Dynamic Variables
-let dynamicFatRate = 7.0;
-let dynamicSnfRate = 3.0;
-let minFat = 3.0;
-let maxFat = 5.5;
-let minRate = 20.0;
-let maxRate = 50.0;
+// Global rates
+let dynamicFatRate = 7.0, dynamicSnfRate = 3.0, minFat = 3.0, maxFat = 5.5, minRate = 20.0, maxRate = 50.0;
 
-// Fetch rates from API
 function fetchRates() {
     let type = document.getElementById("milkType").value;
     fetch(`/api/get_rates/?milk_type=${type}`)
@@ -234,133 +387,124 @@ function fetchRates() {
             if(data.max_fat !== undefined) maxFat = parseFloat(data.max_fat);
             if(data.min_rate !== undefined) minRate = parseFloat(data.min_rate);
             if(data.max_rate !== undefined) maxRate = parseFloat(data.max_rate);
-            calculate(); // recalculate immediately
-        })
-        .catch(err => console.error("Error fetching rates:", err));
+            calculate();
+        });
 }
 
-// Initial fetch
 fetchRates();
-
-// Fetch on type change
 document.getElementById("milkType").addEventListener("change", fetchRates);
 
-// Elements
-const farmerId = document.getElementById("farmerId");
-const farmerName = document.getElementById("farmerName");
-const session = document.getElementById("session");
-const qty = document.getElementById("qty");
-const fat = document.getElementById("fat");
-const snf = document.getElementById("snf");
-const rate = document.getElementById("rate");
-const amount = document.getElementById("amount");
+const farmerId = document.getElementById("farmerId"), farmerName = document.getElementById("farmerName"),
+      qty = document.getElementById("qty"), fat = document.getElementById("fat"), snf = document.getElementById("snf"),
+      rate = document.getElementById("rate"), amount = document.getElementById("amount");
 
-// Auto calculation
 function calculate(){
-    let q = parseFloat(qty.value) || 0;
-    let f = parseFloat(fat.value) || 0;
-    
-    if (f === 0) {
-        rate.value = "";
-        amount.value = "";
-        return;
-    }
-
-    // Apply Boundaries
+    let q = parseFloat(qty.value) || 0, f = parseFloat(fat.value) || 0;
+    if (f === 0) { rate.value = ""; amount.value = ""; return; }
     let actualFat = f;
     if (actualFat < minFat) actualFat = minFat;
     if (actualFat > maxFat) actualFat = maxFat;
-
-    // Calculate Rate proportionally based on FAT scaling from min to max
     let r = minRate;
     if (maxFat > minFat) {
         let fatRatio = (actualFat - minFat) / (maxFat - minFat);
         r = minRate + fatRatio * (maxRate - minRate);
     }
-    
-    // Safety check just in case
     if (r < minRate) r = minRate;
     if (r > maxRate) r = maxRate;
-
     rate.value = r.toFixed(2);
     amount.value = (q * r).toFixed(2);
 }
 
 qty.oninput = fat.oninput = snf.oninput = calculate;
 
-// Fetch farmer name
 farmerId.addEventListener("input", function(){
     let id = this.value.trim();
-
-    if(id === ""){
-        farmerName.value = "";
-        return;
-    }
-
+    if(id === ""){ farmerName.value = ""; return; }
     fetch(`/get-farmer/?farmer_id=${id}`)
     .then(res => res.json())
-    .then(data => {
-        farmerName.value = data.name || "Not Found";
-    });
+    .then(data => { farmerName.value = data.name || "Not Found"; });
 });
 
-
-// 🔹 Form Submit: Save / Update + Print Receipt
 document.getElementById("milkForm").addEventListener("submit", function(e){
-    e.preventDefault(); // prevent default form submission
+    e.preventDefault();
+    let btn = document.getElementById("saveButton");
+    btn.disabled = true;
+    btn.innerHTML = "<i class='fa fa-spinner fa-spin'></i> Saving...";
 
-    let formData = new FormData(this);
-    let isEdit = document.getElementById("isEdit").value;
-
-    // Decide URL (update or insert)
+    let formData = new FormData(this), isEdit = document.getElementById("isEdit").value;
     let url = (isEdit === "true") ? "/update-milk/" : "/insertmilktest/";
 
     fetch(url, {
         method: "POST",
-        headers: {
-            "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value
-        },
+        headers: { "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value },
         body: formData
     })
     .then(res => res.json())
     .then(data => {
         if(data.status === "success"){
-
             alert(isEdit === "true" ? "Updated Successfully ✅" : "Saved Successfully ✅");
-
-            // 🔹 Generate receipt
-            let receipt = `
-                <h2 style="text-align:center;">Milk Receipt</h2>
-                <table style="width:100%;border-collapse:collapse;">
-                    <tr><td><strong>Date:</strong></td><td>${document.getElementById("dateField").value}</td></tr>
-                    <tr><td><strong>Farmer ID:</strong></td><td>${document.getElementById("farmerId").value}</td></tr>
-                    <tr><td><strong>Farmer Name:</strong></td><td>${document.getElementById("farmerName").value}</td></tr>
-                    <tr><td><strong>Session:</strong></td><td>${document.getElementById("session").value}</td></tr>
-                    <tr><td><strong>Type:</strong></td><td>${document.getElementById("milkType").value}</td></tr>
-                    <tr><td><strong>Milk Qty:</strong></td><td>${document.getElementById("qty").value} L</td></tr>
-                    <tr><td><strong>Fat %:</strong></td><td>${document.getElementById("fat").value}</td></tr>
-                    <tr><td><strong>SNF:</strong></td><td>${document.getElementById("snf").value || 'N/A'}</td></tr>
-                    <tr><td><strong>Rate:</strong></td><td>₹${document.getElementById("rate").value}</td></tr>
-                    <tr><td><strong>Amount:</strong></td><td>₹${document.getElementById("amount").value}</td></tr>
-                </table>
-                <p style="text-align:center;">Thank you for your milk!</p>
+            const receiptHtml = `
+                <html>
+                <head>
+                    <title>Milk Receipt</title>
+                    <style>
+                        body { font-family: 'Courier New', Courier, monospace; width: 300px; margin: 0 auto; padding: 20px; color: #000; }
+                        .header { text-align: center; border-bottom: 2px dashed #000; padding-bottom: 10px; margin-bottom: 10px; }
+                        .header h2 { margin: 5px 0; font-size: 18px; text-transform: uppercase; }
+                        .header p { margin: 2px 0; font-size: 12px; }
+                        .details { margin-bottom: 10px; font-size: 14px; line-height: 1.6; }
+                        .details div { display: flex; justify-content: space-between; }
+                        .items { border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 5px 0; margin-bottom: 10px; }
+                        .items table { width: 100%; font-size: 14px; }
+                        .total { font-size: 18px; font-weight: bold; text-align: right; margin-top: 10px; padding-top: 5px; border-top: 2px solid #000; }
+                        .footer { text-align: center; margin-top: 20px; font-size: 12px; border-top: 1px dashed #000; padding-top: 10px; }
+                    </style>
+                </head>
+                <body onload="window.print(); window.close();">
+                    <div class="header">
+                        <h2>SHIVA DAIRY</h2>
+                        <p>Milk Collection Center</p>
+                        <p>${new Date().toLocaleDateString()}</p>
+                    </div>
+                    <div class="details">
+                        <div><span>Date:</span> <span>${document.getElementById("dateField").value}</span></div>
+                        <div><span>Farmer ID:</span> <span>${document.getElementById("farmerId").value}</span></div>
+                        <div><span>Name:</span> <span>${document.getElementById("farmerName").value}</span></div>
+                        <div><span>Session:</span> <span>${document.getElementById("session").value}</span></div>
+                        <div><span>Type:</span> <span>${document.getElementById("milkType").value}</span></div>
+                    </div>
+                    <div class="items">
+                        <table>
+                            <tr><td>Qty (Ltr):</td><td style="text-align:right">${document.getElementById("qty").value}</td></tr>
+                            <tr><td>Fat (%):</td><td style="text-align:right">${document.getElementById("fat").value}</td></tr>
+                            <tr><td>Rate (₹):</td><td style="text-align:right">${document.getElementById("rate").value}</td></tr>
+                        </table>
+                    </div>
+                    <div class="total">
+                        Total: ₹${parseFloat(document.getElementById("amount").value).toFixed(2)}
+                    </div>
+                    <div class="footer">
+                        <p>Thank you for your business!</p>
+                    </div>
+                </body>
+                </html>
             `;
-
-            // 🔹 Open print window
-            let win = window.open("", "Print", "width=600,height=600");
-            win.document.write(`<html><head><title>Milk Receipt</title></head><body>${receipt}</body></html>`);
+            let win = window.open("", "Print", "width=400,height=600");
+            win.document.write(receiptHtml);
             win.document.close();
-            win.print();
-
-            // Reload form after printing
             location.reload();
-
         } else {
             alert("Error: " + data.message);
+            btn.disabled = false;
+            btn.innerHTML = "<i class='fa fa-save'></i> Save & Generate Receipt";
         }
+    })
+    .catch(err => {
+        alert("Server Error");
+        btn.disabled = false;
+        btn.innerHTML = "<i class='fa fa-save'></i> Save & Generate Receipt";
     });
 });
-
 </script>
 
 </body>
